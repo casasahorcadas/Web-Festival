@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Festival Las Casas Ahorcadas 2026 | Novela Negra en Cuenca</title>
+  <meta name="description" content="Web oficial del Festival Internacional de Novela Criminal Las Casas Ahorcadas de Cuenca 2026. Encuentros con autores, charlas y actividades de género negro.">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fuente tipo máquina de escribir -->
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+
+  <!-- Iconos Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="icon" href="img/Logo.jpg">
+
+  <style>
+    /* Mantener la fuente en todo el sitio */
+    body { font-family: 'Special Elite', serif; }
+    .site-title { letter-spacing: 1px; }
+    @media (max-width: 640px) {
+      .site-title { font-size: 1.15rem; }
+      .site-subtitle { font-size: 1rem; color: #e50914; }
+    }
+  </style>
+</head>
+<body class="bg-black text-white">
+
+  <!-- HEADER principal (título + redes + nav) -->
+<header class="px-8 py-4 max-w-8xl mx-auto">
+  <div class="flex items-center justify-between">
+      <div class="flex-1">
+        <h1 class="site-title text-lg md:text-2xl text-white">
+          FESTIVAL INTERNACIONAL<br>
+          <span class="site-subtitle text-[#e50914] md:text-2xl">DE NOVELA NEGRA Y CRIMINAL</span>
+        </h1>
+      </div>
+
+      <!-- iconos redes (siempre visibles) -->
+      <div class="flex items-center gap-4 mr-6 text-2xl md:text-2xl"">
+        <a href="https://www.facebook.com/p/Las-Casas-Ahorcadas-100064629131887/?locale=es_ES" target="_blank" class="text-white hover:text-blue-500" aria-label="Facebook">
+          <i class="fab fa-facebook fa-lg"></i>
+        </a>
+        <a href="https://www.instagram.com/lascasasahorcadas/" target="_blank" class="text-white hover:text-pink-500" aria-label="Instagram">
+          <i class="fab fa-instagram fa-lg"></i>
+        </a>
+        <a href="https://x.com/CasasAhorcadas" target="_blank" class="text-white hover:text-sky-400" aria-label="X / Twitter">
+          <i class="fab fa-x-twitter fa-lg"></i>
+        </a>
+      </div>
+    </div>
+    
+    <!-- Navegación: botón hamburguesa en móvil -->
+    <div class="mt-4 flex items-center justify-between">
+      <a href="programa.html" 
+        rel="noopener noreferrer"
+        class="inline-block bg-red-600 text-white font-semibold text-base md:text-2xl px-6 py-2 rounded-lg hover:bg-red-700 transition"
+        >
+          Programa
+      </a>
+      <a
+        href="Galeria_2026.html"
+        rel="noopener noreferrer"
+        class="inline-block bg-red-600 text-white font-semibold text-base md:text-2xl px-6 py-2 rounded-lg hover:bg-red-700 transition"
+        >
+        Galería
+      </a>
+
+      <!-- Botón hamburguesa -->
+      <button id="menu-btn" class="md:hidden ml-4 text-white focus:outline-none" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú">
+        <i class="fas fa-bars fa-lg"></i>
+       </button>
+  <!-- DESKTOP NAV -->
+      <nav>
+        <ul id="main-nav" class="hidden md:flex mt-4 gap-6 text-lg">
+          <li><a href="index.html" class="text-[#e50914] font-semibold hover:text-red-400">Inicio</a></li>
+          <li><a href="autores.html" class="hover:text-[#e50914]">Autores</a></li>
+
+          <!-- FESTIVAL DESKTOP -->
+          <li class="relative">
+            <button id="fest-btn" class="hover:text-[#e50914] flex items-center gap-2">
+                Festival <span class="arrow transition-transform text-xs">▼</span>
+             </button>
+            <ul id="fest-menu" class="hidden absolute left-0 mt-2 bg-black shadow-lg rounded-md py-2 w-40 z-50">
+                  <li><a href="Festival.html" class="block px-4 py-2 hover:bg-red-500">Presentación</a></li>
+                  <li><a href="Miercoles.html" class="block px-4 py-2 hover:bg-red-500">Miércoles 4</a></li>
+                  <li><a href="Jueves.html" class="block px-4 py-2 hover:bg-red-500">Jueves 5</a></li>
+                  <li><a href="Viernes.html" class="block px-4 py-2 hover:bg-red-500">Viernes 6</a></li>
+                  <li><a href="Sabado.html" class="block px-4 py-2 hover:bg-red-500">Sábado 7</a></li>
+              </ul>
+          </li>
+
+          <li><a href="cartel.html" class="hover:text-[#e50914]">Cartel</a></li>
+
+          <!-- PREMIOS DESKTOP -->
+          <li class="relative">
+              <button id="prem-btn" class="hover:text-[#e50914] flex items-center gap-2">
+                  Premios <span class="arrow transition-transform text-xs">▼</span>
+              </button>
+              <ul id="prem-menu" class="hidden absolute left-0 mt-2 bg-black shadow-lg rounded-md py-2 w-40 z-50">
+                <li><a href="Tormo.html" class="block px-4 py-2 hover:bg-red-500">Tormo Negro</a></li>
+                <li><a href="Bevilacqua.html" class="block px-4 py-2 hover:bg-red-500">Bevilacqua</a></li>
+              </ul>
+            </li>
+          <li><a href="anteriores.html" class="hover:text-[#e50914]">Histórico</a></li>
+          <li><a href="Homenaje.html" class="hover:text-[#e50914]">In memoriam</a></li>
+        </ul>
+      </nav>
+    </div> 
+ <!-- MENÚ MOBILE / DESKTOP -->
+    <nav id="mobile-nav" class="md:hidden hidden mt-3" aria-hidden="true">
+      <ul class="flex flex-col gap-2 text-base">
+        <li><a href="index.html" class="block px-3 py-2 rounded hover:bg-white/5">Inicio</a></li>
+        <li><a href="autores.html" class="block px-3 py-2 rounded hover:bg-white/5">Autores</a></li>
+
+        <!-- FESTIVAL MOBILE -->
+        <li class="relative">
+          <button id="fest-btn-mob" class="block px-3 py-2 rounded hover:bg-white/5 flex items-center gap-2 w-full text-left">
+            Festival <span class="arrow transition-transform">▼</span>
+          </button>
+          <ul id="fest-menu-mob" class="hidden mt-1 bg-white/10 shadow-inner rounded-md py-1 text-sm ml-4">
+            <li><a href="Festival.html" class="block px-4 py-2 hover:bg-white/20">Presentación</a></li>
+            <li><a href="Miercoles.html" class="block px-4 py-2 hover:bg-white/20">Miércoles 4</a></li>
+            <li><a href="Jueves.html" class="block px-4 py-2 hover:bg-white/20">Jueves 5</a></li>
+            <li><a href="Viernes.html" class="block px-4 py-2 hover:bg-white/20">Viernes 6</a></li>
+            <li><a href="Sabado.html" class="block px-4 py-2 hover:bg-white/20">Sábado 7</a></li>
+          </ul>
+        </li>
+        <li><a href="cartel.html" class="block px-3 py-2 rounded hover:bg-white/5">Cartel</a></li>
+
+        <!-- PREMIOS con desplegable para móvil -->
+        <li class="relative">
+          <button id="prem-btn-mob" class="block px-3 py-2 rounded hover:bg-white/5 flex items-center gap-2 w-full text-left">
+            Premios
+            <span class="arrow transition-transform text-xs">▼</span>
+          </button>
+          <!-- Submenú desplegable móvil -->
+          <ul id="prem-menu-mob" class="hidden mt-1 bg-white/10 shadow-inner rounded-md py-1 text-sm ml-4">
+            <li><a href="Tormo.html" class="block px-4 py-2 hover:bg-white/20">Tormo Negro</a></li>
+            <li><a href="Bevilacqua.html" class="block px-4 py-2 hover:bg-white/20">Bevilacqua</a></li>
+          </ul>
+        </li>
+        <li><a href="anteriores.html" class="block px-3 py-2 rounded hover:bg-white/5">Histórico</a></li>
+        <li><a href="Homenaje.html" class="block px-3 py-2 rounded hover:bg-white/5">In memoriam</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+  <!-- Encabezado principal -->
+<main class="flex flex-col md:flex-row items-center justify-between px-10 mt-16">
+  <!-- Texto alineado a la izquierda -->
+  <div class="text-left md:w-1/2">
+    <h1 class="edicion text-3xl" >
+      XIII Edición<br><br>
+      4 – 7 febrero 2026 - Cuenca
+    </h1>
+  </div>
+
+  <!-- Logo centrado -->
+  <div class="flex justify-left md:w-1/2 my-4 md:my-0">
+    <img src="img/Logo.jpg" alt="Logo del Club" class="w-full max-w-[500px] h-auto object-contain" loading="lazy">
+  </div>
+</main>
+
+  
+  <!-- FOOTER -->
+<footer class="flex flex-col md:flex-row items-start justify-between px-10 py-6 mt-10 bg-white text-black">
+
+  <!-- Contenedor logos -->
+  <div class="w-full flex flex-col gap-8">
+
+    <!-- Patrocinan -->
+    <div class="w-full flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6">
+      <span class="colaboran font-bold text-lg md:text-xl whitespace-nowrap">
+        Patrocinan:
+      </span>
+
+      <div class="flex flex-wrap justify-center items-center gap-4 md:gap-6">
+        <img src="img/logos/1. Junta de Comunidades de Castilla-La Mancha.PNG" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/Logo_Junta_Quijote.png" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/Logo Diputacion PNG.png" class="h-14 md:h-18 object-contain" loading="lazy">
+        <img src="img/logos/Consorcio_color.jpg" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/2. Ayuntamiento.jpg" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/LOGO_COLOR_VISIO╠üN_Y_AUDICION_pastilla_CMYK.png" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/Logo masfarne 2023.JPG" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/4. Patronato.jpg" class="h-12 md:h-16 object-contain" loading="lazy">
+      </div>
+    </div>
+
+    <!-- Colaboran -->
+    <div class="w-full flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6">
+      <span class="colaboran font-bold text-lg md:text-xl whitespace-nowrap">
+        Colaboran:
+      </span>
+
+      <div class="flex flex-wrap justify-center items-center gap-4 md:gap-6">
+        <img src="img/logos/1. UCLM.jpg" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/mupa def.jpg" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/3. SERcuenca.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
+        <img src="img/logos/Logo_TV.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
+        <img src="img/logos/Logo_Toro.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
+        <img src="img/logos/Logo_Graficas.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
+      </div>
+    </div>
+
+  </div>
+
+</footer>
+
+
+
+  <!-- JS para el menú hamburguesa y el menú-->
+<script>
+  // ===== MENÚ HAMBURGUESA =====
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileNav = document.getElementById('mobile-nav');
+
+  if (menuBtn && mobileNav) {
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      mobileNav.classList.toggle('hidden');
+    });
+  }
+
+  // ===== DROPDOWNS =====
+  function toggleDropdown(btnId, menuId, isMobile = false) {
+    const btn = document.getElementById(btnId);
+    const menu = document.getElementById(menuId);
+    if (!btn || !menu) return;
+
+    const arrow = btn.querySelector('.arrow');
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+
+      if (!isMobile) {
+        closeAllMenus(); // SOLO desktop
+      }
+
+      menu.classList.toggle('hidden');
+      arrow?.classList.toggle('rotate-180');
+    });
+  }
+
+  function closeAllMenus() {
+    ['fest-menu', 'prem-menu', 'fest-menu-mob', 'prem-menu-mob']
+      .forEach(id => {
+        const menu = document.getElementById(id);
+        if (menu) menu.classList.add('hidden');
+      });
+
+    document.querySelectorAll('.arrow')
+      .forEach(arrow => arrow.classList.remove('rotate-180'));
+  }
+
+  // Evita cierre al tocar dentro del menú móvil
+  const mobileNavEl = document.getElementById('mobile-nav');
+  if (mobileNavEl) {
+    mobileNavEl.addEventListener('click', e => e.stopPropagation());
+  }
+
+  // Cerrar al clicar fuera (desktop)
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#main-nav') && !e.target.closest('#mobile-nav')) {
+      closeAllMenus();
+    }
+  });
+
+  // ===== ACTIVAR =====
+  // Mobile
+  toggleDropdown('fest-btn-mob', 'fest-menu-mob', true);
+  toggleDropdown('prem-btn-mob', 'prem-menu-mob', true);
+
+  // Desktop
+  toggleDropdown('fest-btn', 'fest-menu');
+  toggleDropdown('prem-btn', 'prem-menu');
+</script>
+
+</body>
+</html>

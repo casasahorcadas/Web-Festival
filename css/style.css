@@ -1,0 +1,22 @@
+body {
+  margin: 0;
+  line-height: 1.5;
+}
+
+a {
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+#lightbox {
+  display:none !important;
+}
+
+*{
+  box-sizing: border-box;
+}
+
