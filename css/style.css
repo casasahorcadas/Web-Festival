@@ -1,22 +1,89 @@
-body {
-  margin: 0;
-  line-height: 1.5;
+/* ==========================================================================
+   1. ESTILOS GLOBALES (Temática Novela Negra)
+   ========================================================================== */
+<style>
+    /* Mantener la fuente en todo el sitio */
+    body { font-family: 'Special Elite', serif; }
+    .site-title { letter-spacing: 1px; }
+    @media (max-width: 640px) {
+      .site-title { font-size: 1.15rem; }
+      .site-subtitle { font-size: 1rem; color: #e50914; }
+    }
+  </style>
+
+h1 {
+    color: #e74c3c; /* Rojo criminal / sangre para el título principal */
+    text-align: center;
+    padding: 20px;
+    letter-spacing: 2px;
 }
 
-a {
-  text-decoration: none;
-  transition: color 0.3s ease;
+/* ==========================================================================
+   2. MENÚ DE NAVEGACIÓN (Estructura de la lista)
+   ========================================================================== */
+/* Quita los puntos de la lista y limpia márgenes */
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background-color: #1a1a1a; /* Fondo del menú */
+    display: flex;             /* Alinea los elementos en horizontal */
+    justify-content: center;
 }
 
-img {
-  max-width: 100%;
-  display: block;
-}
-#lightbox {
-  display:none !important;
+/* Elementos principales del menú */
+li {
+    position: relative; /* Necesario para posicionar los submenús desplegables */
 }
 
-*{
-  box-sizing: border-box;
+/* Estilo de los enlaces */
+li a {
+    display: block;
+    color: #cccccc;
+    text-decoration: none;
+    padding: 15px 20px;
+    transition: all 0.3s ease;
 }
 
+/* Efecto al pasar el cursor (Hover) */
+li a:hover {
+    color: #e74c3c;            /* El texto cambia a rojo */
+    background-color: #262626; /* Fondo ligeramente más claro */
+}
+
+/* ==========================================================================
+   3. SUBMENÚS DESPLEGABLES (Para "Festival ▼" y "Premios ▼")
+   ========================================================================== */
+/* Oculta el submenú por defecto */
+li ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #262626;
+    min-width: 180px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.5);
+    z-index: 1;
+    flex-direction: column; /* Los subelementos van en vertical */
+}
+
+/* Muestra el submenú cuando el usuario pasa el ratón por encima del elemento padre */
+li:hover > ul {
+    display: flex;
+}
+
+/* Ajuste de diseño para los enlaces del submenú */
+li ul li a {
+    padding: 10px 15px;
+    border-bottom: 1px solid #333333; /* Separador sutil */
+}
+
+/* ==========================================================================
+   4. LOGOS Y PATROCINADORES
+   ========================================================================== */
+.patrocinadores, .colaboradores {
+    margin-top: 40px;
+    text-align: center;
+    border-top: 1px dashed #333333;
+    padding-top: 20px;
+}

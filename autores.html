@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Festival de Novela Negra 2027</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fuente tipo máquina de escribir -->
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+
+  <!-- Iconos Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="icon" href="img/Logo.jpg">
+
+  <style>
+    /* Mantener la fuente en todo el sitio */
+    body { font-family: 'Special Elite', serif; }
+    .site-title { letter-spacing: 1px; }
+    @media (max-width: 640px) {
+      .site-title { font-size: 1.15rem; }
+      .site-subtitle { font-size: 1rem; color: #e50914; }
+    }
+  /* ======== GALERÍA ======== */
+    .galeria-completa-wrapper {
+      background-color: white;
+      padding: 5px; /* Añade algo de espacio alrededor de las fotos */
+      padding-bottom: 20px; /* Espacio inferior para separar de la siguiente sección */
+  }
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between; /* Distribuye el espacio uniformemente */
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      padding: 0 !important;
+      margin-bottom: 20px;
+      margin-top: 20px;
+         }
+
+    .photo-card {
+    /* En escritorio (3 columnas), cada tarjeta ocupará aproximadamente un tercio del ancho */
+       width: calc(20% ); /* Ajusta el 10px según el espacio deseado entre fotos */
+       margin-left: 30px;
+       margin-right: 30px;
+       margin-bottom: 20px; /* Espaciado inferior para separar las tarjetas */
+      }
+
+    .photo-card:hover {
+      transform: translateY(-0.3vw);
+      box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+      transition: transform 0.4s ease, filter 0.4s ease;
+    }
+
+    .photo-card img:hover {
+      transform: scale(1.01);
+      filter: brightness(1.05);
+    }
+
+    
+  .caption-bar {
+    background: #222;              /* color de fondo de la franja */
+    color: #fff;                   /* texto blanco */
+    text-align: center;
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 10px 0;
+    border-top: 3px solid #e3e3e3; /* línea separadora elegante */
+    transition: background 0.3s ease, color 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+/* Efecto al pasar el ratón por la tarjeta */
+  .photo-card:hover .caption-bar {
+    background: #444;
+    color: #f0f0f0;
+  }
+/* Las fichas están ocultas; solo se muestra la elegida (#jambrina, #menchon, #pere) */
+.autor { display: none; }
+.autor:target { display: block; }
+
+.autor {
+  scroll-margin-top: 1.5rem;
+  padding: 2rem;
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+/* Dos columnas: texto ancho + foto */
+.layout-dos-columnas {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.sidebar img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* En móvil: una columna, con la foto arriba */
+@media (max-width: 768px) {
+  .layout-dos-columnas {
+    grid-template-columns: 1fr;
+  }
+  .sidebar { order: -1; }
+}
+    /* ======== RESPONSIVE ======== */
+ @media only screen and (max-width: 600px) {
+  .gallery {     /* En móvil, las fotos pueden apilarse o seguir un flujo más compacto */
+    justify-content: center; /* Centra las tarjetas si es necesario */
+  }
+  
+  .photo-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 5px;
+    margin: 0 0 15px 0;
+  }
+  .photo-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.photo-card,
+.gallery {
+  overflow: visible !important;
+}
+}
+
+  </style>
+</head>
+<body class="bg-black text-white">
+  <!-- HEADER -->
+<header class="px-8 py-4 max-w-8xl mx-auto">
+  <div class="grid grid-cols-1 md:grid-cols-3 items-center px-8 py-4 relative">
+
+    <!-- Logo izquierda -->
+    <div class="flex-shrink-0 flex justify-center md:justify-start">
+      <img 
+        src="img/Logo.jpg"
+        alt="Logo del Club"
+        class="w-40 h-40 object-contain"
+      />
+    </div>
+
+    <!-- Texto centrado -->
+    <div class="text-center">
+      <h1 class="text-lg md:text-2xl text-white leading-tight">
+        XIV FESTIVAL INTERNACIONAL <br>
+        <span class="text-[#e50914] md:text-2xl">
+          DE NOVELA NEGRA Y CRIMINAL
+        </span>
+      </h1>
+    </div>
+
+    <!-- Redes derecha -->
+    <div class="flex justify-center md:justify-end gap-4 text-2xl md:pr-8">
+      <a href="https://www.facebook.com/p/Las-Casas-Ahorcadas-100064629131887/?locale=es_ES"
+         target="_blank" class="text-white hover:text-blue-500">
+        <i class="fab fa-facebook fa-lg"></i>
+      </a>
+      <a href="https://www.instagram.com/lascasasahorcadas/"
+         target="_blank" class="text-white hover:text-pink-500">
+        <i class="fab fa-instagram fa-lg"></i>
+      </a>
+      <a href="https://x.com/CasasAhorcadas"
+         target="_blank" class="text-white hover:text-sky-400">
+        <i class="fab fa-x-twitter fa-lg"></i>
+      </a>
+    </div>
+
+  </div>
+</header>
+
+<!----- GALERÍA DE IMÁGENES --->
+
+<div class="galeria-completa-wrapper "> 
+  <div class="gallery">
+    <div class="photo-card" onclick="location.href='#jambrina'">
+      <div class="item">
+        <img src="Autores/Jambrina.jpg" alt="Luis García Jambrina">
+        <div class="caption-bar">Luis García Jambrina</div>
+      </div>
+    </div>
+
+    <div class="photo-card" onclick="location.href='#menchon'">
+      <div class="item">
+        <img src="Autores/Menchon.jpg" alt="Manuel Menchón">
+        <div class="caption-bar">Manuel Menchón</div>
+      </div>
+    </div>
+
+    <div class="photo-card" onclick="location.href='#pere'">
+      <div class="item">
+        <img src="Autores/Pere.jpg" alt="Pere Cervantes">
+        <div class="caption-bar">Pere Cervantes</div>
+      </div>
+    </div>
+    <div class="photo-card" onclick="location.href='#dolores'">
+      <div class="item">
+        <img src="Autores/Dolores.jpg" alt="Dolores Redondo">
+        <div class="caption-bar">Dolores Redondo</div>
+      </div>
+    </div>
+    <div class="photo-card" onclick="location.href='#cesar'">
+      <div class="item">
+        <img src="Autores/Cesar.jpg" alt="Cesar">
+        <div class="caption-bar">César Pérez Gellida</div>
+      </div>
+    </div>
+     <div class="photo-card" onclick="location.href='#victoria'">
+      <div class="item">
+        <img src="Autores/Victoria.jpg" alt="Victoria">
+        <div class="caption-bar">Victoria González Torralba</div>
+      </div>
+    </div> 
+  </div> <!-- Cierra gallery -->
+</div> <!-- Cierra galeria-completa-wrapper -->
+
+<!-- ======== FICHAS DE AUTORES ======== -->
+<main>
+
+<section id="jambrina" class="autor">
+  <div class="layout-dos-columnas">
+ <!-- Columna 1  -->
+      <div class="content columna">
+         <p class="texto md:text-2xl ">
+           <strong>LUIS GARCÍA JAMBRINA (Zamora, 1960).
+            </strong> 
+         </p>  
+         <p class="texto md:text-2xl text-justify py-2 "> 
+       Doctor en Filología Hispánica por la
+          Universidad de Salamanca y profesor titular de Literatura Española en la misma. Dirige
+          la revista Cuadernos de la Cátedra Miguel de Unamuno y, desde 1999, es director de
+          los Encuentros de Escritores y Críticos de las Letras Españolas en Verines, año en que
+          recibió el Premio Fray Luis de León de Ensayo. Ha publicado varios libros de relatos
+          breves y catorce novelas, entre las que se cuentan En tierra de lobos (2013), La sombra
+          de otro (2014), Así en la guerra como en la paz (2023), El primer caso
+          Unamuno (2024) y El último caso de Unamuno. Cabe destacar su exitosa saga
+          protagonizada por Fernando de Rojas como pesquisidor, compuesta por El manuscrito
+          de piedra (Premio Internacional de Novela Histórica Ciudad de Zaragoza), El
+          manuscrito de nieve, El manuscrito de fuego, El manuscrito de aire, El manuscrito de
+          barro, El manuscrito de niebla y El manuscrito de sangre.
+         </p>
+      </div> <!-- Cierra content columna-->
+       <!-- Columna 2  -->
+        <div class="sidebar columna">
+            <img src="Autores/Jambrina.jpg">
+        
+        </div> <!-- Cierra content columna-->
+  
+  </div> <!-- Cierra container dos columnas layout-->
+</section>
+
+<section id="menchon" class="autor">
+  <div class="layout-dos-columnas">
+    <!-- Columna 1  -->
+      <div class="content columna">
+          
+         <p class="texto md:text-2xl ">
+           <strong>MANUEL MENCHON (Málaga 1977).
+            </strong> 
+         </p>  
+         <p class="texto md:text-2xl text-justify py-2 "> 
+       Director de cine y guionista nacido en Málaga en 1977, combina el cine de ficción con
+      el largometraje documental. También trabaja en el sector publicitario. Su obra ha sido
+      seleccionada en importantes festivales nacionales e internacionales y galardonada en
+      el Festival Internacional de Mar del Plata, además de obtener el Premio Días de Cine
+      de RTVE, entre otros. En 2020 estrena en Seminci, con gran éxito comercial y de
+      crítica, Palabras para un fin del mundo, donde aporta nueva y relevante
+      documentación sobre la figura de Miguel de Unamuno desde la óptica del cine
+      documental. En torno a dicha investigación posteriormente publica el libro ‘La doble
+      muerte de Unamuno’ (2021), del que es coautor junto a Luis García Jambrina.
+         </p>
+   
+      </div> <!-- Cierra content columna-->
+       <!-- Columna 2  -->
+        <div class="sidebar columna">
+            <img src="Autores/Menchon.jpg">
+        
+        </div> <!-- Cierra content columna-->
+  
+  </div> <!-- Cierra container dos columnas layout-->
+</section>
+
+<section id="pere" class="autor">
+  <div class="layout-dos-columnas">
+
+    <!-- Columna 1: texto -->
+    <div class="content columna">
+      <p class="texto md:text-2xl">
+        <strong>PERE CERVANTES (Barcelona, 1971).</strong>
+      </p>
+      <p class="texto md:text-2xl text-justify py-2">
+        Licenciado en Derecho por la Universitat Autònoma de Barcelona, fue
+        observador de paz para la ONU en Kosovo y para la Unión Europea en
+        Bosnia-Herzegovina. Es autor de las novelas Rompeolas (2013), No nos
+        dejan ser niños (2014), La mirada de Chapman (2016), Tres minutos de
+        color (2017) y Golpes (2018); las dos últimas recibieron
+        respectivamente el Premio de Novela Cartagena Negra en 2018 y el
+        Galardón Letras del Mediterráneo 2018 a la mejor novela policiaca. El
+        chico de las bobinas fue su exitoso debut en Destino y se tradujo en
+        varios países, entre los que destacan Alemania e Italia. La espía de
+        cristal (Destino, 2022) se ha traducido al italiano en 2024. Ha ganado
+        el Tormo Negro Masfarné 2026 con su novela Me olvidé del cielo.
+      </p>
+    </div> <!-- Cierra content columna -->
+
+    <!-- Columna 2: foto -->
+    <div class="sidebar columna">
+      <img src="Autores/Pere.jpg" alt="Pere Cervantes">
+    </div> <!-- Cierra sidebar columna -->
+
+  </div> <!-- Cierra layout-dos-columnas -->
+</section>
+<section id="dolores" class="autor">
+  <div class="layout-dos-columnas">
+
+    <!-- Columna 1: texto -->
+    <div class="content columna">
+      <p class="texto md:text-2xl">
+        <strong>DOLORES REDONDO (Donostia-San Sebastián, 1969).</strong>
+      </p>
+      <p class="texto md:text-2xl text-justify py-2">
+        Autora de la «Trilogía del Baztán» —El guardián invisible, 
+        Legado en los huesos y Ofrenda a la tormenta—, 
+        que inauguró un género propio, el mystic noir, y se convirtió 
+        en uno de los grandes fenómenos de la literatura en español. 
+        A ella le siguió Todo esto te daré, galardonada
+        con el Premio Planeta en 2016, y en 2019 regresó al universo del
+        Baztán con La cara norte del corazón. En 2021 se reeditó Los
+        privilegios del ángel, su primera novela. Sus novelas más
+      recientes, Esperando al diluvio (2022) y Las que no duermen
+      NASH (2024), abrieron el universo literario de «Los Valles Tranquilos»,
+      al que también pertenece Todas las noches, todas las ciudades (2026). Sus
+      obras se han traducido a treinta y ocho idiomas y cuentan con millones
+      de lectores en todo el mundo. Muchas de ellas, como la «Trilogía del
+      Baztán» o Todo esto te daré, han sido llevadas a la pantalla, y otras se
+      encuentran actualmente en proceso de adaptación.
+      </p>
+    </div> <!-- Cierra content columna -->
+
+    <!-- Columna 2: foto -->
+    <div class="sidebar columna">
+      <img src="Autores/Dolores.jpg" alt="Dolores Redondo">
+    </div> <!-- Cierra sidebar columna -->
+
+  </div> <!-- Cierra layout-dos-columnas -->
+</section>
+<section id="cesar" class="autor">
+  <div class="layout-dos-columnas">
+
+    <!-- Columna 1: texto -->
+    <div class="content columna">
+      <p class="texto md:text-2xl">
+        <strong>CÉSAR PÉREZ GELLIDA (Valladolid, 1974).</strong>
+      </p>
+      <p class="texto md:text-2xl text-justify py-2">
+      César Pérez Gellida es uno de los mayores referentes de la novela negra 
+      española, con más de 500.000 lectores,
+      y dirige junto con Dolores Redondo el festival literario Blacklladolid. 
+      Ha publicado dieciséis novelas, entre las que destacan libros de gran
+      éxito como sus recientes Bajo tierra seca, que le valió el Premio Nadal
+      2024, y Nada bueno germina (Destino, 2025) —con el que cerró esta
+      bilogía—. También es autor de las trilogías «Versos, canciones y
+      trocitos de carne» (Memento mori, Dies irae, Consummatum est), de la
+      que en 2023 se estrenó la adaptación la para serie de televisión
+      Memento mori, y «Refranes, canciones y rastros de sangre» (Sarna
+      con gusto, Cuchillo de palo, A grandes males). En ellas dio vida al
+      personaje de Ramiro Sancho, que ahora regresa en su nueva novela 
+      La piel de una gota (Destino 2026) 
+     </p>
+    </div> <!-- Cierra content columna -->
+
+    <!-- Columna 2: foto -->
+    <div class="sidebar columna">
+      <img src="Autores/Cesar.jpg" alt="César Pérez Gellida">
+    </div> <!-- Cierra sidebar columna -->
+  </div> <!-- Cierra layout-dos-columnas -->
+</section>
+
+<section id="victoria" class="autor">
+  <div class="layout-dos-columnas">
+
+    <!-- Columna 1: texto -->
+    <div class="content columna">
+      <p class="texto md:text-2xl">
+        <strong>VICTORIA GONZÁLEZ TORRALBA (Barcelona, 1966).</strong>
+      </p>
+      <p class="texto md:text-2xl text-justify py-2">
+      Victoria González Torralba es licenciada en Ciencias de la
+      Información. Su trayectoria profesional se ha desarrollado en diferentes publicaciones,
+      principalmente en revistas culturales, femeninas y de viajes. Su primera
+      novela, Llámame Méndez (finalista del Premio Tuber Melanosporum-Morella Negra
+      2018 y del Premio Cubelles Noir 2018), es una precuela de la serie del famoso
+      inspector creado por su padre, el escritor Francisco González Ledesma.
+     </p>
+    </div> <!-- Cierra content columna -->
+
+    <!-- Columna 2: foto -->
+    <div class="sidebar columna">
+      <img src="Autores/Victoria.jpg" alt="Victoria González Torralba">
+    </div> <!-- Cierra sidebar columna -->
+  </div> <!-- Cierra layout-dos-columnas -->
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="flex flex-col md:flex-row items-start justify-between px-10 py-6 bg-white text-black">
+
+  <!-- Contenedor logos -->
+  <div class="w-full flex flex-col gap-8">
+
+    <!-- Patrocinan -->
+    <div class="w-full flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6">
+      <span class="colaboran font-bold text-lg md:text-xl whitespace-nowrap">
+        Patrocinan:
+      </span>
+
+      <div class="flex flex-wrap justify-center items-center gap-4 md:gap-6">
+        <img src="img/logos/1. Junta de Comunidades de Castilla-La Mancha.PNG" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/Logo_Junta_Quijote.png" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/Logo Diputacion PNG.png" class="h-14 md:h-18 object-contain" loading="lazy">
+        <img src="img/logos/Consorcio_color.jpg" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/2. Ayuntamiento.jpg" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/LOGO_COLOR_VISIO╠üN_Y_AUDICION_pastilla_CMYK.png" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/Logo masfarne 2023.JPG" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/4. Patronato.jpg" class="h-12 md:h-16 object-contain" loading="lazy">
+      </div>
+    </div>
+
+    <!-- Colaboran -->
+    <div class="w-full flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6">
+      <span class="colaboran font-bold text-lg md:text-xl whitespace-nowrap">
+        Colaboran:
+      </span>
+
+      <div class="flex flex-wrap justify-center items-center gap-4 md:gap-6">
+        <img src="img/logos/1. UCLM.jpg" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/mupa def.jpg" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/3. SERcuenca.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
+        <img src="img/logos/Logo_TV.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
+        <img src="img/logos/Logo_Toro.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
+        <img src="img/logos/Logo_Graficas.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
+      </div>
+    </div>
+
+  </div>
+
+</footer>
+
+ <!-- Botón volver a inicio -->
+    <a
+       href="#"
+       onclick="history.back(); return false;"
+       class="
+        fixed
+        top-5 right-5
+        md:top-32 md:right-5
+        z-50
+        bg-red-600
+        p-4
+        rounded-full
+        shadow-lg
+        hover:bg-red-700
+        transition
+      "
+      title="Volver"
+      >
+      <svg
+        viewBox="0 0 24 24"
+        class="w-8 h-8 text-white"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </a>
+
+</body>
+</html>
