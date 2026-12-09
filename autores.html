@@ -24,6 +24,7 @@
       .site-title { font-size: 1.15rem; }
       .site-subtitle { font-size: 1rem; color: #e50914; }
     }
+    
   /* ======== GALERÍA ======== */
     .galeria-completa-wrapper {
       background-color: white;
@@ -88,22 +89,34 @@
     color: #f0f0f0;
   }
 /* Las fichas están ocultas; solo se muestra la elegida (#jambrina, #menchon, #pere) */
+/* Fondo blanco en todas las secciones del main y texto negro en la columna 1 */
+main .autor { background-color: white; }
+main .autor .content,
+main .autor .content .texto { color: black; }
+
 .autor { display: none; }
 .autor:target { display: block; }
 
 .autor {
   scroll-margin-top: 1.5rem;
   padding: 2rem;
-  max-width: 80rem;
+  width: 100%;
   margin: 0 auto;
 }
-
+.texto {
+      background-color: white;
+      font-family: Arial, Helvetica, sans-serif;
+      margin-left: 1px;
+      margin-right: 10px;
+    }
 /* Dos columnas: texto ancho + foto */
 .layout-dos-columnas {
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 2rem;
   align-items: start;
+  max-width: 76rem;
+  margin:0 auto;
 }
 
 .sidebar img {
@@ -276,21 +289,11 @@
   <div class="layout-dos-columnas">
  <!-- Columna 1  -->
       <div class="content columna">
-  </div> <!-- Cierra gallery -->
-</div> <!-- Cierra galeria-completa-wrapper -->
-
-<!-- ======== FICHAS DE AUTORES ======== -->
-<main>
-
-<section id="jambrina" class="autor">
-  <div class="layout-dos-columnas">
- <!-- Columna 1  -->
-      <div class="content columna">
-         <p class="texto md:text-2xl ">
+         <p class="texto md:text-xl ">
            <strong>LUIS GARCÍA JAMBRINA (Zamora, 1960).
             </strong> 
          </p>  
-         <p class="texto md:text-2xl text-justify py-2 "> 
+         <p class="texto md:text-xl  py-2 "> 
        Doctor en Filología Hispánica por la
           Universidad de Salamanca y profesor titular de Literatura Española en la misma. Dirige
           la revista Cuadernos de la Cátedra Miguel de Unamuno y, desde 1999, es director de
@@ -319,11 +322,11 @@
     <!-- Columna 1  -->
       <div class="content columna">
           
-         <p class="texto md:text-2xl ">
+         <p class="texto md:text-xl ">
            <strong>MANUEL MENCHON (Málaga 1977).
             </strong> 
          </p>  
-         <p class="texto md:text-2xl text-justify py-2 "> 
+         <p class="texto md:text-xl py-2 "> 
        Director de cine y guionista nacido en Málaga en 1977, combina el cine de ficción con
       el largometraje documental. También trabaja en el sector publicitario. Su obra ha sido
       seleccionada en importantes festivales nacionales e internacionales y galardonada en
