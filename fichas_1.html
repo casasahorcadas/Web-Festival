@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archivo criminal · Festival de Novela Negra 2027</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fuente tipo máquina de escribir -->
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+
+  <!-- Iconos Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="icon" href="img/Logo.jpg">
+
+  <style>
+    /* Mantener la fuente en todo el sitio */
+    body { font-family: 'Special Elite', serif; }
+    .site-title { letter-spacing: 1px; }
+    @media (max-width: 640px) {
+      .site-title { font-size: 1.15rem; }
+      .site-subtitle { font-size: 1rem; color: #e50914; }
+    }
+
+    /* ======== INTRODUCCIÓN ======== */
+    .intro {
+      max-width: 76rem;
+      margin: 0 auto 2rem;
+      padding: 0 2rem;
+      text-align: center;
+      color: #ddd;
+    }
+    .intro h2 { color: #e50914; font-size: 1.6rem; letter-spacing: 2px; }
+
+    /* ======== FICHAS ======== */
+    .expediente {
+      max-width: 76rem;
+      margin: 0 auto;
+      padding: 0 2rem 2rem;
+      display: grid;
+      gap: 2.5rem;
+    }
+
+    .ficha {
+      position: relative;
+      background: #f4efe3;               /* papel envejecido */
+      color: #111;
+      border: 1px solid #c9bfa8;
+      box-shadow: 0 10px 25px rgba(0,0,0,.45);
+      padding: 1.5rem 1.75rem 1.75rem;
+      overflow: hidden;
+    }
+
+    .ficha-cabecera {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid #111;
+      padding-bottom: .5rem;
+      margin-bottom: 1.25rem;
+      letter-spacing: 2px;
+      font-size: .95rem;
+    }
+    .ficha-cabecera .num { color: #e50914; }
+
+    .sello {
+      position: absolute;
+      top: 3.2rem;
+      right: 1.5rem;
+      border: 3px solid rgba(229,9,20,.75);
+      color: rgba(229,9,20,.75);
+      padding: .25rem .75rem;
+      font-size: .85rem;
+      letter-spacing: 2px;
+      transform: rotate(-8deg);
+      pointer-events: none;
+    }
+
+    .ficha-cuerpo {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    /* Foto de reseña con regla de altura detrás */
+    .foto-resena {
+      background:
+        repeating-linear-gradient(to bottom,
+          #ddd 0, #ddd 1px, transparent 1px, transparent 22px),
+        #bdbdbd;
+      border: 1px solid #888;
+      padding: 10px;
+    }
+    .foto-resena img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(100%) contrast(1.05);
+    }
+    .foto-resena .placa {
+      background: #111;
+      color: #fff;
+      text-align: center;
+      font-size: .8rem;
+      letter-spacing: 1px;
+      padding: .35rem .25rem;
+      margin-top: 8px;
+      text-transform: uppercase;
+    }
+    .foto-vacia {
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #555;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+
+    .ficha h3 {
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: .75rem;
+    }
+
+    .datos { list-style: none; margin: 0; padding: 0; }
+    .datos li {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 1rem;
+      line-height: 1.55;
+      padding: .45rem 0;
+      border-bottom: 1px dashed #b9ae94;
+    }
+    .datos li:last-child { border-bottom: none; }
+    .etiqueta {
+      font-family: 'Special Elite', serif;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #8b0000;
+      margin-right: .35rem;
+    }
+
+    /* ======== RESPONSIVE ======== */
+    @media (max-width: 768px) {
+      .ficha-cuerpo { grid-template-columns: 1fr; }
+      .foto-resena { max-width: 260px; margin: 0 auto; }
+      .sello { position: static; display: inline-block; margin-bottom: 1rem; }
+    }
+
+    /* ======== AÑADIDOS PARA LAS FICHAS AMPLIADAS ======== */
+    .intro .lugar { color: #bbb; margin-top: .35rem; }
+    .alias {
+      font-style: italic;
+      color: #8b0000;
+      font-size: 1.1rem;
+      margin: -.4rem 0 .9rem;
+    }
+    .datos li p + p { margin-top: .5rem; }
+    .datos ul.obras {
+      list-style: disc;
+      margin: .35rem 0 0 1.4rem;
+      padding: 0;
+    }
+    .datos ul.obras li {
+      border: none;
+      padding: .1rem 0;
+    }
+    .datos .grupo {
+      font-family: 'Special Elite', serif;
+      margin-top: .6rem;
+      color: #333;
+    }
+    .datos li.motivo {
+      background: #111;
+      color: #f4efe3;
+      border: none;
+      padding: .8rem 1rem;
+      margin-top: .8rem;
+    }
+    .datos li.motivo .etiqueta { color: #ff4d4d; }
+  </style>
+</head>
+<body class="bg-black text-white">
+  <!-- HEADER -->
+<header class="px-8 py-4 max-w-8xl mx-auto">
+  <div class="grid grid-cols-1 md:grid-cols-3 items-center px-8 py-4 relative">
+
+    <!-- Logo izquierda -->
+    <div class="flex-shrink-0 flex justify-center md:justify-start">
+      <img
+        src="img/Logo.jpg"
+        alt="Logo del Club"
+        class="w-40 h-40 object-contain"
+      />
+    </div>
+
+    <!-- Texto centrado -->
+    <div class="text-center">
+      <h1 class="text-lg md:text-2xl text-white leading-tight">
+        XIV FESTIVAL INTERNACIONAL <br>
+        <span class="text-[#e50914] md:text-2xl">
+          DE NOVELA NEGRA Y CRIMINAL
+        </span>
+      </h1>
+    </div>
+
+    <!-- Redes derecha -->
+    <div class="flex justify-center md:justify-end gap-4 text-2xl md:pr-8">
+      <a href="https://www.facebook.com/p/Las-Casas-Ahorcadas-100064629131887/?locale=es_ES"
+         target="_blank" class="text-white hover:text-blue-500">
+        <i class="fab fa-facebook fa-lg"></i>
+      </a>
+      <a href="https://www.instagram.com/lascasasahorcadas/"
+         target="_blank" class="text-white hover:text-pink-500">
+        <i class="fab fa-instagram fa-lg"></i>
+      </a>
+      <a href="https://x.com/CasasAhorcadas"
+         target="_blank" class="text-white hover:text-sky-400">
+        <i class="fab fa-x-twitter fa-lg"></i>
+      </a>
+    </div>
+
+  </div>
+</header>
+
+<!-- ======== INTRODUCCIÓN ======== -->
+<section class="intro">
+  <h2>ARCHIVO CRIMINAL DE LAS CASAS AHORCADAS</h2>
+  
+</section>
+
+<!-- ======== FICHAS DE AUTORES ======== -->
+<main>
+  <div id="expediente" class="expediente"></div>
+</main>
+
+<script>
+  /* Cada ficha:
+     nombre       → nombre que aparece en el título y en la placa de la foto
+     apellido     → por el que se ordena la página
+     foto         → archivo de la carpeta Autores/
+     completo     → nombre y apellidos
+     nacimiento   → lugar y fecha (se omite si se deja vacío)
+     alias, historial (uno o varios párrafos), modus
+     antecedentes → lista de grupos; cada grupo con un título opcional y sus obras
+     condenas     → premios (se omite si se deja vacío)
+     motivo       → motivo de su búsqueda en Cuenca */
+  const autores = [
+    {
+      nombre: "Luis García Jambrina",
+      apellido: "García Jambrina",
+      foto: "Autores/Jambrina.jpg",
+      completo: "Luis Miguel García Jambrina.",
+      nacimiento: "Zamora, 1960.",
+      alias: "El resucitador de muertos.",
+      historial: [
+        "Doctor en Filología Hispánica y profesor de Literatura Española en la Universidad de Salamanca. Escritor, crítico literario e investigador, ha desarrollado una de las propuestas más originales de la novela criminal histórica española: convertir a grandes figuras de nuestra literatura en detectives. Entre sus investigadores figuran Fernando de Rojas, autor de <i>La Celestina</i>, y Miguel de Unamuno."
+      ],
+      modus: "Combina la erudición literaria y la documentación histórica con los mecanismos de la novela detectivesca. Sus investigaciones permiten recorrer diferentes épocas de la historia de España a través de sus escritores.",
+      antecedentes: [
+        { items: [
+          "<i>El manuscrito de piedra</i> (2008).",
+          "<i>El manuscrito de nieve</i> (2010).",
+          "<i>El manuscrito de fuego</i> (2018).",
+          "<i>El manuscrito de aire</i> (2019).",
+          "<i>El manuscrito de niebla</i> (2020).",
+          "<i>El manuscrito de barro</i> (2022).",
+          "<i>El primer caso de Unamuno</i> (2024).",
+          "<i>La doble muerte de Unamuno</i>, junto a Manuel Menchón (2021)."
+        ] }
+      ],
+      condenas: "Premio Internacional de Novela Histórica Ciudad de Zaragoza por <i>El manuscrito de piedra</i>.",
+      motivo: "Esclarecer las circunstancias de la muerte de Unamuno y participar en el homenaje a Francisco González Ledesma con motivo del centenario de su nacimiento."
+    },
+    {
+      nombre: "Manuel Menchón",
+      apellido: "Menchón",
+      foto: "Autores/Menchon.jpg",
+      completo: "Manuel Menchón.",
+      nacimiento: "Málaga, 1977.",
+      alias: "El forense de la memoria.",
+      historial: [
+        "Director de cine, guionista y documentalista. Ha dedicado una parte fundamental de su carrera a investigar la figura de Miguel de Unamuno, su enfrentamiento con el poder político y las circunstancias que rodearon sus últimos días."
+      ],
+      modus: "Recuperación de archivos, testimonios, documentos históricos e imágenes para cuestionar las versiones oficiales de determinados acontecimientos.",
+      antecedentes: [
+        { items: [
+          "<i>La isla del viento</i> (2015), largometraje sobre Unamuno.",
+          "<i>Palabras para un fin del mundo</i> (2020), documental.",
+          "<i>La doble muerte de Unamuno</i> (2021), ensayo de investigación escrito junto a Luis García Jambrina."
+        ] }
+      ],
+      condenas: "",
+      motivo: "Comparecer en el cinefórum «Venceréis, pero no convenceréis: 90 años de la doble muerte de Unamuno», tras la proyección de su documental."
+    },
+    {
+      nombre: "Pere Cervantes",
+      apellido: "Cervantes",
+      foto: "Autores/Pere.jpg",
+      completo: "Pere Cervantes.",
+      nacimiento: "Barcelona, 1971.",
+      alias: "El infiltrado.",
+      historial: [
+        "Durante más de dos décadas ejerció como policía. Participó en misiones internacionales en Kosovo y Bosnia, experiencias que han dejado una profunda huella en su literatura. Su trayectoria narrativa se caracteriza por trascender el relato policial convencional e incorporar la memoria histórica, los conflictos internacionales y las consecuencias personales de la violencia."
+      ],
+      modus: "Utiliza sus conocimientos policiales para construir historias en las que los crímenes del presente están frecuentemente relacionados con heridas del pasado.",
+      antecedentes: [
+        { items: [
+          "<i>No nos dejan ser niños</i> (2014).",
+          "<i>La mirada de Chapman</i> (2016).",
+          "<i>Golpes</i> (2018).",
+          "<i>El chico de las bobinas</i> (2020).",
+          "<i>Espía de Dios</i> (2021).",
+          "<i>Rompeolas</i> (2023).",
+          "<i>Me olvidé del cielo</i>."
+        ] }
+      ],
+      condenas: "Premio Letras del Mediterráneo y Premio Tormo Negro Masfarné 2026 por <i>Me olvidé del cielo</i>, según el programa del festival.",
+      motivo: "Reincidente en Las Casas Ahorcadas. Será el encargado de pronunciar el pregón inaugural y participará en la mesa «Barcelona negra» junto a Carlos Zanón."
+    },
+    {
+      nombre: "César Pérez Gellida",
+      apellido: "Pérez Gellida",
+      foto: "Autores/Cesar.jpg",
+      completo: "César Pérez Gellida.",
+      nacimiento: "Valladolid, 1974.",
+      alias: "El asesino en serie literario.",
+      historial: [
+        "Licenciado en Geografía e Historia, desarrolló su carrera profesional en el mundo empresarial hasta que decidió dedicarse a la escritura. Irrumpió en el género negro español con <i>Memento mori</i>, primera entrega de una trilogía que lo convirtió en uno de los grandes representantes del thriller criminal contemporáneo.",
+        "Su universo narrativo se caracteriza por la conexión entre personajes y novelas, así como por la importancia concedida a la psicología del criminal. <i>Memento mori</i> ha sido adaptada como serie audiovisual."
+      ],
+      modus: "Asesinos metódicos, perfiles psicológicos, referencias musicales, violencia, manipulación y complejas partidas entre investigadores y delincuentes.",
+      antecedentes: [
+        { items: [
+          "<i>Memento mori</i> (2013).",
+          "<i>Dies irae</i> (2013).",
+          "<i>Consummatum est</i> (2014).",
+          "<i>Sarna con gusto</i> (2016).",
+          "<i>Todo lo mejor</i> (2018).",
+          "<i>Todo lo peor</i> (2019).",
+          "<i>La suerte del enano</i> (2020).",
+          "<i>Astillas en la piel</i> (2021).",
+          "<i>Nos crecen los enanos</i> (2022).",
+          "<i>Bajo tierra seca</i> (2024)."
+        ] }
+      ],
+      condenas: "Premio Nadal 2024 por <i>Bajo tierra seca</i>.",
+      motivo: "Protagonizar junto a Dolores Redondo el interrogatorio «Most wanted: los criminales más buscados a este lado del Júcar»."
+    },
+    {
+      nombre: "Dolores Redondo",
+      apellido: "Redondo",
+      foto: "Autores/Dolores.jpg",
+      completo: "Dolores Redondo.",
+      nacimiento: "San Sebastián, 1 de febrero de 1969.",
+      alias: "La reina del Baztán.",
+      historial: [
+        "Estudió Derecho y Restauración gastronómica antes de dedicarse profesionalmente a la literatura. En 2013 publicó <i>El guardián invisible</i>, primera entrega de la trilogía protagonizada por la inspectora Amaia Salazar.",
+        "Su éxito contribuyó decisivamente a popularizar una novela negra española en la que el paisaje, la mitología y las tradiciones locales poseen tanta importancia como la investigación policial. Sus novelas han alcanzado una considerable difusión internacional y han sido adaptadas al cine."
+      ],
+      modus: "Combina procedimientos policiales con creencias ancestrales, secretos familiares, violencia contra las mujeres y escenarios naturales cargados de simbolismo.",
+      antecedentes: [
+        { items: [
+          "<i>El guardián invisible</i> (2013).",
+          "<i>Legado en los huesos</i> (2013).",
+          "<i>Ofrenda a la tormenta</i> (2014).",
+          "<i>Todo esto te daré</i> (2016).",
+          "<i>La cara norte del corazón</i> (2019).",
+          "<i>Esperando al diluvio</i> (2022).",
+          "<i>Las que no duermen NASH</i> (2024)."
+        ] }
+      ],
+      condenas: "Premio Planeta 2016 y Premio Bancarella 2018 por <i>Todo esto te daré</i>.",
+      motivo: "Formar junto a César Pérez Gellida la pareja de criminales literarios más buscada del festival."
+    },
+    {
+      nombre: "Victoria González Torralba",
+      apellido: "González Torralba",
+      foto: "Autores/Victoria.jpg",
+      completo: "Victoria González Torralba.",
+      nacimiento: "Barcelona, 1966.",
+      alias: "La heredera de Méndez.",
+      historial: [
+        "Licenciada en Ciencias de la Información, ha trabajado como periodista en publicaciones culturales y de viajes. Hija de Francisco González Ledesma, ha continuado el legado de uno de los grandes fundadores de la novela negra española sin renunciar a construir una voz narrativa propia.",
+        "En <i>Llámame Méndez</i> recuperó al célebre inspector creado por su padre y reconstruyó sus primeros años como policía. Con <i>Buenos tiempos</i> se consolidó como autora de referencia de la novela negra de ambientación histórica."
+      ],
+      modus: "Crímenes en la Barcelona de posguerra, supervivencia, desigualdad social y recuperación de la memoria de quienes vivieron bajo el franquismo.",
+      antecedentes: [
+        { items: [
+          "<i>Llámame Méndez</i> (2017).",
+          "<i>Buenos tiempos</i> (2023).",
+          "<i>El hombre que fue casi nadie</i>."
+        ] }
+      ],
+      condenas: "Premio Paco Camarasa 2023, Premio Novelpol 2024 y Premio Cubelles Noir 2024 por <i>Buenos tiempos</i>, novela también finalista del Tormo Negro Masfarné.",
+      motivo: "Rendir homenaje a su padre, Francisco González Ledesma, en el centenario de su nacimiento, junto a Luis García Jambrina."
+    },
+    {
+      nombre: "Carlos Zanón",
+      apellido: "Zanón",
+      foto: "Autores/Zanon.jpg",
+      completo: "Carlos Zanón.",
+      nacimiento: "Barcelona, 1966.",
+      alias: "El poeta del asfalto.",
+      historial: [
+        "Novelista, poeta, letrista y crítico musical. Ha ejercido como comisario de BCNegra, uno de los principales festivales europeos del género. Es uno de los escritores que mejor encarnan la tradición de la novela negra urbana barcelonesa, heredera de Manuel Vázquez Montalbán y Francisco González Ledesma.",
+        "En 2019 asumió el difícil encargo de recuperar a Pepe Carvalho, trasladando al mítico detective a la Barcelona contemporánea."
+      ],
+      modus: "Personajes derrotados, delincuentes de poca monta, relaciones sentimentales destructivas y ciudades que parecen condenar a sus habitantes. La música popular desempeña un papel fundamental en su universo narrativo.",
+      antecedentes: [
+        { items: [
+          "<i>Tarde, mal y nunca</i> (2009).",
+          "<i>No llames a casa</i> (2012).",
+          "<i>Yo fui Johnny Thunders</i> (2014).",
+          "<i>Taxi</i> (2017).",
+          "<i>Carvalho: problemas de identidad</i> (2019).",
+          "<i>Love Song</i> (2022).",
+          "<i>Objetos perdidos</i>."
+        ] }
+      ],
+      condenas: "Premio Dashiell Hammett por <i>Yo fui Johnny Thunders</i> y Premio Brigada 21.",
+      motivo: "Analizar junto a Pere Cervantes el pasado, presente y futuro criminal de Barcelona."
+    },
+    {
+      nombre: "Jon Arretxe",
+      apellido: "Arretxe",
+      foto: "Autores/Arretxe.jpg",
+      completo: "Jon Arretxe Pérez.",
+      nacimiento: "Basauri, Vizcaya, 1963.",
+      alias: "El detective sin fronteras.",
+      historial: [
+        "Doctor en Filología Vasca, licenciado en Educación Física, músico y escritor. Sus numerosos viajes han marcado una producción literaria en la que tienen cabida la aventura, la literatura de viajes y el género negro.",
+        "Su principal aportación a la novela criminal española es Touré, un inmigrante subsahariano que sobrevive en Bilbao ejerciendo como detective improvisado. El personaje ha dado lugar a la adaptación televisiva <i>Detective Touré</i>."
+      ],
+      modus: "Utiliza el género negro para mostrar la realidad de quienes viven en los márgenes de la sociedad, combinando denuncia social, humor y situaciones de supervivencia cotidiana.",
+      antecedentes: [
+        { items: [
+          "<i>19 cámaras</i> (2012).",
+          "<i>612 euros</i> (2013).",
+          "<i>Sombras de la nada</i> (2014).",
+          "<i>Juegos de cloaca</i> (2015).",
+          "<i>El sueño de la hormiga</i> (2016).",
+          "<i>La banda de Arruti</i> (2018)."
+        ] }
+      ],
+      condenas: "",
+      motivo: "Comparecer junto a Santiago Díaz para reivindicar a los investigadores que rompen los estereotipos tradicionales del género policiaco."
+    },
+    {
+      nombre: "Santiago Díaz",
+      apellido: "Díaz Cortés",
+      foto: "Autores/Santiago.jpg",
+      completo: "Santiago Díaz Cortés.",
+      nacimiento: "Madrid, 1971.",
+      alias: "El guionista del crimen perfecto.",
+      historial: [
+        "Guionista de televisión con una extensa trayectoria en series de ficción españolas. Su experiencia audiovisual se trasladó a la literatura con <i>Talión</i>, una novela que planteaba un inquietante dilema sobre los límites de la justicia.",
+        "Posteriormente creó a la inspectora Indira Ramos y al policía gitano Jotadé, personaje con el que amplía la representación de colectivos tradicionalmente relegados a papeles secundarios dentro del género."
+      ],
+      modus: "Capítulos breves, tramas paralelas, ritmo audiovisual, dilemas éticos y revelaciones que obligan al lector a reinterpretar los acontecimientos.",
+      antecedentes: [
+        { items: [
+          "<i>Talión</i> (2018).",
+          "<i>El buen padre</i> (2021).",
+          "<i>Las otras niñas</i> (2022).",
+          "<i>Indira</i> (2023).",
+          "<i>Los nueve reinos</i> (2024), novela histórica.",
+          "<i>Jotadé</i> (2025)."
+        ] }
+      ],
+      condenas: "Premio Tormo Negro Masfarné por <i>Talión</i>.",
+      motivo: "Compartir banquillo con Jon Arretxe en la mesa «Los investigadores más privados de Netflix»."
+    },
+    {
+      nombre: "Vicente Garrido",
+      apellido: "Garrido Genovés",
+      foto: "Autores/Garrido.jpg",
+      completo: "Vicente Garrido Genovés.",
+      nacimiento: "Valencia, 1958.",
+      alias: "El hombre que susurraba a los psicópatas.",
+      historial: [
+        "Psicólogo, criminólogo y catedrático de la Universidad de Valencia. Es uno de los grandes referentes españoles en el estudio de la delincuencia violenta, la psicopatía y la elaboración de perfiles criminales.",
+        "Su trayectoria combina investigación académica, asesoramiento profesional, divulgación y creación literaria. Junto a Nieves Abarca ha escrito novelas que trasladan sus conocimientos criminológicos al terreno de la ficción."
+      ],
+      modus: "Investiga las motivaciones del delincuente, los mecanismos de manipulación y las características psicológicas que permiten comprender determinadas conductas violentas.",
+      antecedentes: [
+        { items: [
+          "<i>El psicópata</i>.",
+          "<i>Cara a cara con el psicópata</i>.",
+          "<i>La mente criminal</i>.",
+          "<i>Perfiles criminales</i>.",
+          "<i>Asesinos múltiples y otros depredadores sociales</i>.",
+          "<i>El psicópata integrado en la familia, la empresa y la política</i> (2024)."
+        ] },
+        { titulo: "En el terreno de la ficción, junto a Nieves Abarca:", items: [
+          "<i>Crímenes exquisitos</i> (2012).",
+          "<i>Martyrium</i> (2013).",
+          "<i>El hombre de la máscara de espejos</i> (2014)."
+        ] }
+      ],
+      condenas: "",
+      motivo: "Impartir una Murderclass sobre el psicópata integrado, abordando sus manifestaciones tanto en la realidad como en la ficción criminal."
+    },
+    {
+      nombre: "Jorge Ortega",
+      apellido: "Ortega García",
+      foto: "Autores/Jorge.jpg",
+      completo: "Jorge Ortega García.",
+      nacimiento: "Cervera del Llano, Cuenca.",
+      alias: "El brigada de la España vaciada.",
+      historial: [
+        "Profesor y escritor conquense. Ha desarrollado una narrativa criminal profundamente vinculada a la provincia de Cuenca y a la sociedad española durante el franquismo.",
+        "Su obra recupera escenarios rurales y urbanos alejados de los grandes centros habituales de la novela policiaca. A través de investigadores como el brigada Andrés Valencia, reconstruye una época en la que investigar un crimen podía significar también cuestionar las estructuras del poder."
+      ],
+      modus: "Crímenes rurales, memoria histórica, silencios colectivos, desigualdades sociales y secretos enquistados en pequeñas comunidades.",
+      antecedentes: [
+        { items: [
+          "<i>En mis manos levanto una tormenta</i>.",
+          "<i>Mi horizonte es tu tumba</i>.",
+          "<i>Las malas costumbres</i> (2025)."
+        ] }
+      ],
+      condenas: "Ganador de diversos certámenes de narrativa y poesía.",
+      motivo: "Defender, junto a Inma Pelegrín, que la España rural también constituye un territorio privilegiado para la novela negra."
+    },
+    {
+      nombre: "Inma Pelegrín",
+      apellido: "Pelegrín",
+      foto: "Autores/Inma.jpg",
+      completo: "Inma Pelegrín.",
+      nacimiento: "Lorca, Murcia, 1969.",
+      alias: "La poeta de la España negra.",
+      historial: [
+        "Licenciada en Psicología y en Filosofía y Ciencias de la Educación. Antes de irrumpir en la narrativa había consolidado una importante trayectoria poética, reconocida con numerosos premios nacionales e internacionales.",
+        "Su primera novela, <i>Fosca</i>, supuso el encuentro entre su experiencia poética y una narrativa de ambientación rural que explora la violencia, la oscuridad de las relaciones humanas y los mecanismos de opresión dentro de las comunidades cerradas."
+      ],
+      modus: "Prosa de raíz poética, violencia soterrada, personajes sometidos a fuertes presiones sociales y una mirada especialmente atenta al mundo rural.",
+      antecedentes: [
+        { items: [
+          "<i>Trapos sucios</i> (2008), poesía.",
+          "<i>Óxido</i> (2008), poesía.",
+          "<i>Universo improbable</i> (2009), poesía.",
+          "<i>Cuestión de horas</i> (2012), poesía.",
+          "<i>Todas direcciones</i> (2020), poesía.",
+          "<i>La teoría de las cosas</i> (2022), poesía.",
+          "<i>Fosca</i> (2025), su primera novela."
+        ] }
+      ],
+      condenas: "Premio Lumen de Novela 2025, Premio Alfonso Décimo de la Cultura 2026, Premio Hispanoamericano de Poesía Juan Ramón Jiménez y Premio Jaén de Poesía, entre otros.",
+      motivo: "Participar en «Ni santos ni inocentes», encuentro sobre la novela negra rural y la tradición literaria de Miguel Delibes."
+    },
+    {
+      nombre: "Mikel Santiago",
+      apellido: "Santiago",
+      foto: "Autores/Mikel.jpg",
+      completo: "Mikel Santiago.",
+      nacimiento: "Portugalete, Vizcaya, 1975.",
+      alias: "El sospechoso de Illumbe.",
+      historial: [
+        "Escritor y músico. Vivió en Irlanda y Países Bajos y comenzó publicando sus propias historias en plataformas digitales antes de dar el salto a la edición tradicional.",
+        "Su éxito internacional lo ha convertido en uno de los principales representantes españoles del suspense psicológico. La trilogía de Illumbe constituye uno de sus proyectos más reconocidos, ambientado en una localidad ficticia del País Vasco."
+      ],
+      modus: "Comunidades aparentemente tranquilas, desapariciones, recuerdos incompletos, narradores poco fiables y secretos del pasado que regresan para destruir el presente.",
+      antecedentes: [
+        { items: [
+          "<i>La última noche en Tremore Beach</i> (2014).",
+          "<i>El mal camino</i> (2015).",
+          "<i>El extraño verano de Tom Harvey</i> (2017).",
+          "<i>La isla de las últimas voces</i> (2018).",
+          "<i>El mentiroso</i> (2020).",
+          "<i>En plena noche</i> (2021).",
+          "<i>Entre los muertos</i> (2022).",
+          "<i>El hijo olvidado</i> (2024)."
+        ] }
+      ],
+      condenas: "",
+      motivo: "Explicar junto a Pedro Martí cómo dos escritores que comenzaron autopublicándose consiguieron convertirse en autores superventas."
+    },
+    {
+      nombre: "Pedro Martí",
+      apellido: "Martí",
+      foto: "Autores/Marti.jpg",
+      completo: "Pedro Martí.",
+      nacimiento: "Almansa, Albacete, 1988.",
+      alias: "El maestro de las malas familias.",
+      historial: [
+        "Diplomado en Magisterio, especializado en Inglés. Compagina su trayectoria literaria con la docencia y la divulgación cultural en radio.",
+        "Comenzó su carrera con dos novelas protagonizadas por el inspector Giralt. Su gran salto editorial llegó con <i>La mala hija</i>, una investigación ambientada en su Almansa natal que ha obtenido una extraordinaria acogida comercial y ha impulsado su proyección internacional."
+      ],
+      modus: "Investigación policial, relaciones familiares conflictivas, desapariciones, secretos de pequeñas localidades y personajes moralmente ambiguos.",
+      antecedentes: [
+        { items: [
+          "<i>La pieza invisible</i>.",
+          "<i>Donde lloran los demonios</i>.",
+          "<i>La mala hija</i> (2025).",
+          "<i>Un mal hijo</i>."
+        ] }
+      ],
+      condenas: "Finalista del Premio Cartagena Negra y ganador del reconocimiento a la mejor novela negra española de 2018 concedido por El búho entre libros.",
+      motivo: "Comparecer junto a Mikel Santiago en «Matar por cuenta propia», como representante del relevo generacional del thriller español."
+    },
+    {
+      nombre: "Janice Hallett",
+      apellido: "Hallett",
+      foto: "Autores/Janice.jpg",
+      completo: "Janice Hallett.",
+      nacimiento: "Reino Unido, 1969.",
+      alias: "La Agatha Christie del siglo XXI.",
+      historial: [
+        "Estudió Literatura Inglesa en el University College de Londres y Escritura de Guiones en Royal Holloway. Trabajó como periodista, editora de revistas, guionista y profesional de la comunicación institucional.",
+        "Debutó como novelista superados los cincuenta años con <i>La apelación</i>, una obra que se convirtió en un fenómeno editorial internacional y que ha contribuido a renovar la novela clásica de enigma.",
+        "Su gran aportación consiste en eliminar buena parte de la intermediación del narrador tradicional y entregar al lector las pruebas necesarias para resolver el misterio."
+      ],
+      modus: "Correos electrónicos, conversaciones de WhatsApp, transcripciones de grabaciones, documentos y declaraciones contradictorias. Sus lectores no son meros testigos del crimen, sino investigadores encargados de resolverlo.",
+      etiquetaAntecedentes: "Principales antecedentes criminales, según su publicación original:",
+      antecedentes: [
+        { items: [
+          "<i>La apelación</i> (2021).",
+          "<i>El código Twyford</i> (2022).",
+          "<i>El misterioso caso de los Ángeles de Alperton</i> (2023).",
+          "<i>La apelación de Navidad</i> (2023).",
+          "<i>El examinador</i> (2024).",
+          "<i>Una pregunta mortal</i>.",
+          "<i>Una caja llena de misterios</i>."
+        ] }
+      ],
+      condenas: "Premio CWA New Blood Dagger 2022 por <i>La apelación</i>, que fue además el segundo libro de ficción más vendido del Reino Unido en 2021.",
+      motivo: "Protagonizar el encuentro internacional «Miss Marple en tiempos de WhatsApp» y someterse a las preguntas de los lectores en el Museo de Cuenca."
+    },
+    {
+      nombre: "Paz Velasco de la Fuente",
+      apellido: "Velasco de la Fuente",
+      foto: "Autores/Paz.jpg",
+      completo: "Paz Velasco de la Fuente.",
+      nacimiento: "Valladolid, 1968.",
+      alias: "La anatomista del crimen.",
+      historial: [
+        "Licenciada en Derecho, graduada en Criminología y Política Criminal y máster en Documentoscopia, Grafística y Falsedad Documental. Especialista en personalidad psicopática y delitos violentos.",
+        "Compagina la docencia universitaria con la divulgación criminológica y la participación en medios de comunicación. Su trabajo contribuye a desmontar los mitos sobre los homicidas y a comprender las motivaciones que pueden conducir a una persona a matar."
+      ],
+      modus: "Análisis de casos reales desde la criminología, la psicología criminal y el estudio de las circunstancias personales y sociales del delincuente.",
+      antecedentes: [
+        { items: [
+          "<i>Criminal-mente</i> (2018).",
+          "<i>Homo criminalis</i> (2021).",
+          "<i>Muertes nada accidentales</i> (2023)."
+        ] }
+      ],
+      condenas: "",
+      motivo: "Aportar la perspectiva criminológica a la mesa «Crímenes de andar por casa», junto a Rosa Ribas y Susana Rodríguez Lezaun, analizando la violencia que se produce en los entornos familiares y de confianza."
+    },
+    {
+      nombre: "Susana Rodríguez Lezaun",
+      apellido: "Rodríguez Lezaun",
+      foto: "Autores/Susana.jpg",
+      completo: "Susana Rodríguez Lezaun.",
+      nacimiento: "Pamplona, 1967.",
+      alias: "La loba de Navarra.",
+      historial: [
+        "Periodista y escritora, ha desarrollado una extensa trayectoria en los medios de comunicación y ha dirigido el festival Pamplona Negra.",
+        "Tras publicar una trilogía criminal protagonizada por David Vázquez, creó a Marcela Pieldelobo, una inspectora cuya complejidad psicológica y cuyo pasado personal constituyen elementos esenciales de sus investigaciones.",
+        "Su narrativa presta especial atención a la violencia ejercida en los ámbitos familiares y afectivos, así como a las consecuencias que sufren las víctimas."
+      ],
+      modus: "Investigación policial, violencia doméstica, relaciones de poder, secretos familiares y protagonistas que deben enfrentarse tanto a los criminales como a sus propios fantasmas.",
+      antecedentes: [
+        { items: [
+          "<i>Sin retorno</i> (2015).",
+          "<i>Deudas del frío</i> (2017).",
+          "<i>Te veré esta noche</i> (2018).",
+          "<i>Una bala con mi nombre</i> (2019).",
+          "<i>Bajo la piel</i> (2021).",
+          "<i>En la sangre</i> (2023).",
+          "<i>Mejor muerto</i> (2024)."
+        ] }
+      ],
+      condenas: "",
+      motivo: "Investigar junto a Rosa Ribas y Paz Velasco aquellos crímenes en los que el principal sospechoso puede encontrarse dentro de la propia casa."
+    },
+    {
+      nombre: "Rosa Ribas",
+      apellido: "Ribas",
+      foto: "Autores/Ribas.jpg",
+      completo: "Rosa Ribas.",
+      nacimiento: "El Prat de Llobregat, Barcelona, 1963.",
+      alias: "La detective de familia.",
+      historial: [
+        "Licenciada en Filología Hispánica, residió durante décadas en Alemania, circunstancia que ha influido considerablemente en su producción literaria.",
+        "Creó a Cornelia Weber-Tejedor, comisaria de ascendencia española y alemana, y posteriormente, junto a Sabine Hofmann, a la periodista Ana Martí, investigadora de crímenes en la Barcelona franquista.",
+        "Con la familia Hernández ha desarrollado una propuesta especialmente singular: una agencia de detectives cuyos integrantes deben resolver los problemas de sus clientes mientras afrontan sus propios conflictos familiares."
+      ],
+      modus: "Investigación detectivesca, observación social, relaciones familiares, identidad cultural y atención a los pequeños detalles de la vida cotidiana.",
+      antecedentes: [
+        { titulo: "Serie Cornelia Weber-Tejedor:", items: [
+          "<i>Entre dos aguas</i> (2007).",
+          "<i>Con anuncio</i> (2009).",
+          "<i>En caída libre</i> (2011).",
+          "<i>Si no, lo matamos</i> (2016)."
+        ] },
+        { titulo: "Trilogía Ana Martí, junto a Sabine Hofmann:", items: [
+          "<i>Don de lenguas</i> (2013).",
+          "<i>El gran frío</i> (2014).",
+          "<i>Azul marino</i> (2016)."
+        ] },
+        { titulo: "Serie de la familia Hernández:", items: [
+          "<i>Un asunto demasiado familiar</i> (2019).",
+          "<i>Los buenos hijos</i> (2021).",
+          "<i>Nuestros muertos</i> (2023)."
+        ] }
+      ],
+      condenas: "",
+      motivo: "Participar en «Crímenes de andar por casa», una mesa especialmente vinculada a su exploración literaria de las relaciones familiares."
+    },
+    {
+      nombre: "Lorenzo Silva",
+      apellido: "Silva",
+      foto: "Autores/Silva.jpg",
+      completo: "Lorenzo Manuel Silva Amador.",
+      nacimiento: "Madrid, 7 de junio de 1966.",
+      alias: "El benemérito del género negro.",
+      historial: [
+        "Licenciado en Derecho por la Universidad Complutense de Madrid, ejerció como abogado antes de dedicarse profesionalmente a la literatura.",
+        "En 1998 presentó a Rubén Bevilacqua y Virginia Chamorro, dos investigadores de la Guardia Civil que se han convertido en personajes fundamentales de la novela negra española contemporánea.",
+        "Su obra ha contribuido a consolidar el procedimental policial español, combinando la investigación criminal con la reflexión ética y el análisis de las transformaciones de nuestra sociedad.",
+        "Junto a Noemí Trujillo ha creado también a la inspectora de Policía Nacional Manuela Mauri."
+      ],
+      modus: "Rigor documental, procedimientos policiales verosímiles, dilemas morales, corrupción y análisis de las instituciones.",
+      antecedentes: [
+        { items: [
+          "<i>La flaqueza del bolchevique</i> (1997).",
+          "<i>El lejano país de los estanques</i> (1998).",
+          "<i>El alquimista impaciente</i> (2000).",
+          "<i>La niebla y la doncella</i> (2002).",
+          "<i>La reina sin espejo</i> (2005).",
+          "<i>La marca del meridiano</i> (2012).",
+          "<i>Los cuerpos extraños</i> (2014).",
+          "<i>Lejos del corazón</i> (2018).",
+          "<i>El mal de Corcira</i> (2020).",
+          "<i>La llama de Focea</i> (2022)."
+        ] }
+      ],
+      condenas: "Finalista del Premio Nadal 1997, Premio Nadal 2000, Premio Primavera 2004 y Premio Planeta 2012.",
+      motivo: "Someterse al tercer grado junto a Noemí Trujillo y Manu Marlasca para esclarecer cuánto hay de realidad y cuánto de ficción en las novelas policiales."
+    },
+    {
+      nombre: "Manu Marlasca",
+      apellido: "Marlasca",
+      foto: "Autores/Marlasca.jpg",
+      completo: "Manuel Marlasca.",
+      nacimiento: "Madrid, 1967.",
+      alias: "El reportero de la escena del crimen.",
+      historial: [
+        "Periodista especializado en sucesos desde 1988. Ha trabajado durante décadas en prensa escrita, radio y televisión, investigando algunos de los casos criminales más relevantes de la historia reciente española.",
+        "Junto a Luis Rendueles ha desarrollado el espacio radiofónico <i>Territorio negro</i>. Fue jefe de investigación de La Sexta Noticias entre 2012 y 2023.",
+        "En 2024 dio el salto a la ficción criminal con <i>Tú bailas y yo disparo</i>, trasladando a la novela su experiencia como periodista de sucesos y su conocimiento de los cuerpos policiales."
+      ],
+      modus: "Investigación periodística, reconstrucción de acontecimientos, conocimiento de las fuentes policiales y representación realista del trabajo de los investigadores.",
+      antecedentes: [
+        { items: [
+          "<i>Mujeres letales</i>.",
+          "<i>Territorio negro: asesinos y asesinas del siglo XXI</i> (2021).",
+          "<i>Tú bailas y yo disparo</i> (2024).",
+          "<i>Hasta que te quedes</i>."
+        ] }
+      ],
+      condenas: "Cruz al Mérito Policial con distintivo blanco y Premio Memorial Silverio Cañada por <i>Tú bailas y yo disparo</i>.",
+      motivo: "Contrastar su experiencia en la investigación de crímenes reales con el trabajo literario de Lorenzo Silva y Noemí Trujillo."
+    },
+    {
+      nombre: "Víctor del Árbol",
+      apellido: "Árbol Romero",
+      foto: "Autores/Arbol.jpg",
+      completo: "Víctor del Árbol Romero.",
+      nacimiento: "Barcelona, 1968.",
+      alias: "El sicario de las emociones.",
+      historial: [
+        "Pasó por el seminario, estudió Historia y ejerció durante veinte años como miembro de los Mossos d'Esquadra antes de dedicarse plenamente a la literatura.",
+        "Su trayectoria constituye uno de los grandes ejemplos de internacionalización de la novela negra española, especialmente en Francia, donde su obra ha obtenido importantes reconocimientos.",
+        "Sus novelas trascienden la investigación policial para explorar las consecuencias de la violencia, la culpa, la memoria y la capacidad del ser humano para sobrevivir a sus propios actos."
+      ],
+      modus: "Tramas que conectan diferentes épocas históricas, personajes atormentados, venganzas, secretos familiares y conflictos morales. En sus novelas, descubrir al culpable suele ser menos importante que comprender cómo llegó a convertirse en él.",
+      antecedentes: [
+        { items: [
+          "<i>El peso de los muertos</i> (2006).",
+          "<i>La tristeza del samurái</i> (2011).",
+          "<i>Respirar por la herida</i> (2013).",
+          "<i>Un millón de gotas</i> (2014).",
+          "<i>La víspera de casi todo</i> (2016).",
+          "<i>Por encima de la lluvia</i> (2017).",
+          "<i>Antes de los años terribles</i> (2019).",
+          "<i>El hijo del padre</i> (2021).",
+          "<i>Nadie en esta tierra</i> (2023).",
+          "<i>El tiempo de las fieras</i> (2024)."
+        ] }
+      ],
+      condenas: [
+        "Premio Tiflos de Novela.",
+        "Premio Europeo de Novela Negra.",
+        "Gran Premio de Literatura Policiaca de Francia.",
+        "Premio Nadal 2016.",
+        "Premio Tormo Negro Masfarné.",
+        "Caballero de la Orden de las Artes y las Letras de Francia."
+      ],
+      motivo: "Recibir el III Premio Bevilacqua de Las Casas Ahorcadas por su benemérita trayectoria dentro del género negro."
+    },
+    {
+      nombre: "Miguel Romero",
+      apellido: "Romero Sáiz",
+      foto: "Autores/Romero.jpg",
+      completo: "Miguel Romero Sáiz.",
+      nacimiento: "Boniches, Cuenca, 5 de enero de 1952.",
+      alias: "El archivero de los secretos conquenses.",
+      historial: [
+        "Doctor en Historia, maestro, profesor, inspector de Educación, escritor y gestor cultural. Fue director del Centro Asociado de la UNED de Cuenca entre 2006 y 2016.",
+        "Cronista oficial de la ciudad de Cuenca y de otras localidades de la provincia, ha desarrollado una extensa producción bibliográfica dedicada a la historia, las tradiciones y el patrimonio conquense."
+      ],
+      modus: "Investigación histórica, recuperación de personajes olvidados, reconstrucción de acontecimientos y divulgación del patrimonio cultural.",
+      etiquetaAntecedentes: "Principales antecedentes literarios:",
+      antecedentes: [
+        { items: [
+          "<i>Las guerras carlistas en tierras de Cuenca</i>.",
+          "<i>Hijas de la Luna</i>.",
+          "<i>Una reina sin corona</i>.",
+          "<i>El baile de las amapolas</i>.",
+          "<i>Leonor de Inglaterra</i>.",
+          "<i>La memoria del alma</i>.",
+          "<i>Guía ilustrada de páginas históricas y rincones literarios de Cuenca</i> (2026), junto a Roberto Sanz."
+        ] }
+      ],
+      condenas: "Premio Glauka 2009 y diversos reconocimientos por su labor cultural e investigadora.",
+      motivo: "Conducir junto a Roberto Sanz el recorrido «Un paseíllo de muerte», destinado a descubrir la cara más oscura del casco antiguo conquense."
+    },
+    {
+      nombre: "Roberto Sanz",
+      apellido: "Sanz Argudo",
+      foto: "Autores/Sanz.jpg",
+      completo: "Roberto Sanz Argudo.",
+      nacimiento: "Cuenca, 1988.",
+      alias: "El rastreador de huellas literarias.",
+      historial: [
+        "Escritor y profesor de Lengua Castellana y Literatura. Compagina la creación narrativa con la innovación educativa y la divulgación cultural.",
+        "Su obra de ficción se adentra en la ciencia ficción, las sociedades distópicas y las relaciones humanas en situaciones extremas. Paralelamente, ha investigado la presencia de escritores y personajes literarios en las calles de Cuenca."
+      ],
+      modus: "Reconstrucción de escenarios literarios, investigación del patrimonio local y recuperación de historias vinculadas a la identidad cultural conquense.",
+      etiquetaAntecedentes: "Principales antecedentes literarios:",
+      antecedentes: [
+        { items: [
+          "<i>Anochecer teñido de rojo</i> (2024).",
+          "<i>Guía ilustrada de páginas históricas y rincones literarios de Cuenca</i> (2026), junto a Miguel Romero y con ilustraciones de András Kresák."
+        ] }
+      ],
+      condenas: "Nominación a los Premios Círculo Rojo en la categoría de ciencia ficción por <i>Anochecer teñido de rojo</i>.",
+      motivo: "Guiar a los asistentes al festival por los escenarios históricos y literarios del casco antiguo junto a Miguel Romero."
+    },
+    {
+      nombre: "Fernando Lalana",
+      apellido: "Lalana",
+      foto: "Autores/Lalana.jpg",
+      completo: "Fernando Lalana Josa.",
+      nacimiento: "Zaragoza, 24 de febrero de 1958.",
+      alias: "El capo de la novela criminal juvenil.",
+      historial: [
+        "Estudió Derecho antes de dedicarse profesionalmente a la literatura infantil y juvenil. Con una extensa producción narrativa y algunos de los principales premios de la literatura española, ha conseguido introducir a varias generaciones de adolescentes en la lectura de misterio.",
+        "Su novela <i>Morirás en Chafarinas</i>, adaptada al cine, constituye uno de los grandes clásicos españoles de la literatura criminal juvenil.",
+        "Su importancia para el género negro reside especialmente en su capacidad para formar nuevos lectores mediante historias de suspense, aventura e investigación."
+      ],
+      modus: "Intrigas detectivescas, conspiraciones, humor, aventuras y protagonistas jóvenes enfrentados a situaciones extraordinarias.",
+      antecedentes: [
+        { items: [
+          "<i>El zulo</i>.",
+          "<i>Morirás en Chafarinas</i> (1990).",
+          "<i>El paso del Estrecho</i> (1997).",
+          "<i>La tuneladora</i>.",
+          "<i>El asunto Galindo</i>.",
+          "<i>El último muerto</i>."
+        ] }
+      ],
+      condenas: "Premio Nacional de Literatura Infantil y Juvenil 1991, Premio Gran Angular y Premio Cervantes Chico 2010.",
+      motivo: "Recibir el Premio Con sangre entra de Las Casas Ahorcadas por su dilatada trayectoria en la animación a la lectura de género negro y encontrarse con el alumnado de 2.º y 3.º de ESO."
+    },
+    {
+      nombre: "Beatriz Osés",
+      apellido: "Osés García",
+      foto: "Autores/Oses.jpg",
+      completo: "Beatriz Osés García.",
+      nacimiento: "Madrid, 1972.",
+      alias: "La reina del thriller juvenil.",
+      historial: [
+        "Licenciada en Periodismo, profesora de Lengua Castellana y Literatura y escritora. Su experiencia docente le ha permitido desarrollar una narrativa especialmente eficaz para despertar el interés por la lectura entre niños y adolescentes.",
+        "Su personaje más conocido, Erik Vogler, es un joven maniático del orden y la limpieza que termina enfrentándose a situaciones criminales y aparentemente sobrenaturales.",
+        "Con <i>El cementerio de Everden</i> continúa explorando las posibilidades del misterio y del terror como instrumentos de animación lectora."
+      ],
+      modus: "Asesinatos, humor negro, escenarios inquietantes, personajes excéntricos, elementos sobrenaturales y narraciones de ritmo ágil.",
+      antecedentes: [
+        { items: [
+          "<i>Erik Vogler y los crímenes del rey blanco</i> (2014).",
+          "<i>Erik Vogler en muerte en el balneario</i> (2014).",
+          "<i>Erik Vogler y la maldición de Misty Abbey-Castle</i> (2015).",
+          "<i>Erik Vogler y la chica equivocada</i> (2015).",
+          "<i>Los escribidores de cartas</i> (2019).",
+          "<i>Un bosque en el aire</i> (2021).",
+          "<i>El cementerio de Everden</i>."
+        ] }
+      ],
+      condenas: "Premio Lazarillo, Premio Edebé de Literatura Infantil, dos premios Barco de Vapor y finalista del Premio Nacional de Literatura Infantil y Juvenil.",
+      motivo: "Reincidir en las jornadas Con sangre entra mediante encuentros con alumnado de 5.º y 6.º de Primaria y 1.º de ESO."
+    },
+    {
+      nombre: "Alberto Jiménez García",
+      apellido: "Jiménez García",
+      foto: "Autores/Alberto.jpg",
+      completo: "Alberto Jiménez García.",
+      nacimiento: "",
+      alias: "El profesor Moriarty de los pasatiempos.",
+      historial: [
+        "Autor de libros de divulgación, enigmas, juegos de lógica y retos intelectuales. Su producción editorial abarca desde la historia del crimen hasta la ciencia, la literatura de terror y los juegos de investigación.",
+        "Su particular aportación al género negro consiste en transformar los mecanismos de la investigación criminal en actividades lúdicas, convirtiendo al lector en protagonista de la resolución de enigmas."
+      ],
+      modus: "Acertijos, razonamiento deductivo, análisis de pruebas, juegos de observación y divulgación de conocimientos científicos e históricos relacionados con el crimen.",
+      antecedentes: [
+        { items: [
+          "<i>Juegos criminales</i>.",
+          "<i>Crímenes sin resolver</i>.",
+          "<i>Asesinos en serie</i>.",
+          "<i>Grandes robos de la historia</i>.",
+          "<i>Fugas increíbles</i>.",
+          "<i>Enigmas de Agatha Christie</i>.",
+          "<i>Los enigmas de la pequeña Agatha</i>.",
+          "<i>Los casos del pequeño Chérlok Tolmes</i>.",
+          "<i>La ciencia forense de Agatha Christie</i> (2026)."
+        ] }
+      ],
+      condenas: "",
+      motivo: "Reclutar nuevos detectives entre el alumnado de Secundaria mediante «Elemental, mi querido guacho» y poner a prueba a las familias conquenses con el concurso «Saber y matar»."
+    },
+    {
+      nombre: "Noemí Trujillo",
+      apellido: "Trujillo Giacomelli",
+      foto: "Autores/Trujillo.jpg",
+      completo: "Noemí Trujillo Giacomelli.",
+      nacimiento: "Barcelona, 1976.",
+      alias: "La cómplice de Manuela Mauri.",
+      historial: [
+        "Poeta, novelista, ensayista e investigadora literaria. Ha desarrollado una trayectoria que combina la creación poética, la reflexión sobre la maternidad y la defensa de los derechos de las mujeres.",
+        "Junto a Lorenzo Silva ha creado la serie protagonizada por Manuela Mauri, inspectora de la Policía Nacional cuyas investigaciones permiten abordar cuestiones como la explotación sexual, la violencia contra las mujeres y las contradicciones de la sociedad contemporánea."
+      ],
+      modus: "Procedimental policial, perspectiva social, atención a las víctimas y reflexión sobre las diferentes formas de violencia y desigualdad.",
+      antecedentes: [
+        { titulo: "Serie Manuela Mauri, junto a Lorenzo Silva:", items: [
+          "<i>Si esto es una mujer</i> (2019).",
+          "<i>La forja de una rebelde</i> (2022).",
+          "<i>La Innombrable</i> (2024)."
+        ] },
+        { titulo: "Otras obras:", items: [
+          "<i>Suzanne</i>.",
+          "<i>La maternidad era eso</i> (2023).",
+          "<i>Una noche de Reyes</i> (2025)."
+        ] }
+      ],
+      condenas: "",
+      motivo: "Participar junto a Lorenzo Silva y Manu Marlasca en la mesa «A ver, documentación», dedicada a las relaciones entre realidad y ficción en el procedimental policial."
+    }
+  ];
+
+  /* Orden alfabético por apellido */
+  autores.sort((x, y) => x.apellido.localeCompare(y.apellido, "es", { sensitivity: "base" }));
+
+  const lista = items => `<ul class="obras">${items.map(t => `<li>${t}</li>`).join("")}</ul>`;
+
+  const contenedor = document.getElementById("expediente");
+
+  autores.forEach((a, i) => {
+    const num = String(i + 1).padStart(3, "0");
+
+    const antecedentes = a.antecedentes.map(g =>
+      (g.titulo ? `<div class="grupo">${g.titulo}</div>` : "") + lista(g.items)
+    ).join("");
+
+    const condenas = Array.isArray(a.condenas) ? lista(a.condenas) : a.condenas;
+
+    const ficha = document.createElement("section");
+    ficha.className = "ficha";
+    ficha.innerHTML = `
+      <div class="ficha-cabecera">
+        <span>FICHA POLICIAL</span>
+        <span class="num">EXPEDIENTE ${num}</span>
+      </div>
+      <div class="sello">LAS CASAS AHORCADAS</div>
+      <div class="ficha-cuerpo">
+        <div class="foto-resena">
+          <img src="${a.foto}" alt="${a.nombre}"
+               onerror="this.outerHTML='<div class=&quot;foto-vacia&quot;>FOTO DE<br>RESEÑA</div>'">
+          <div class="placa">${a.nombre}</div>
+        </div>
+        <div>
+          <h3>${a.nombre}</h3>
+          <p class="alias">Alias: ${a.alias}</p>
+          <ul class="datos">
+            <li><span class="etiqueta">Nombre y apellidos:</span>${a.completo}</li>
+            ${a.nacimiento ? `<li><span class="etiqueta">Nacimiento:</span>${a.nacimiento}</li>` : ""}
+            <li><span class="etiqueta">Historial delictivo:</span>${a.historial.map(p => `<p style="display:inline">${p}</p>`).join("<br><br>")}</li>
+            <li><span class="etiqueta">Modus operandi:</span>${a.modus}</li>
+            <li><span class="etiqueta">${a.etiquetaAntecedentes || "Principales antecedentes criminales:"}</span>${antecedentes}</li>
+            ${condenas ? `<li><span class="etiqueta">Condenas en firme:</span>${condenas}</li>` : ""}
+            <li class="motivo"><span class="etiqueta">Motivo de su búsqueda en Cuenca:</span>${a.motivo}</li>
+          </ul>
+        </div>
+      </div>`;
+    contenedor.appendChild(ficha);
+  });
+</script>
+
+<!-- FOOTER -->
+<div id="footer-placeholder"></div>
+<script src="footer.js"></script>
+
+ <!-- Botón volver a inicio -->
+    <a
+       href="#"
+       onclick="history.back(); return false;"
+       class="
+        fixed
+        top-5 right-5
+        md:top-32 md:right-5
+        z-50
+        bg-red-600
+        p-4
+        rounded-full
+        shadow-lg
+        hover:bg-red-700
+        transition
+      "
+      title="Volver"
+      >
+      <svg
+        viewBox="0 0 24 24"
+        class="w-8 h-8 text-white"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </a>
+
+</body>
+</html>
