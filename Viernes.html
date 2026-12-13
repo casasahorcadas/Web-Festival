@@ -179,10 +179,20 @@
 .autor-link strong {
     transition: font-size .2s ease, color .2s ease;
 }
-.autor-link:hover strong,
-.autor-link:focus-visible strong {
-    font-size: calc(1em + 2pt);   /* crece dos puntos al pasar por encima */
-    color: #e50914;
+/* Solo con ratón: en móviles el efecto obligaba a tocar dos veces */
+@media (hover: hover) and (pointer: fine) {
+  .autor-link:hover strong,
+  .autor-link:focus-visible strong {
+      font-size: calc(1em + 2pt);   /* crece dos puntos al pasar por encima */
+      color: #e50914;
+  }
+}
+/* En pantallas táctiles, los nombres enlazados se distinguen por un subrayado */
+@media (hover: none) {
+  .autor-link strong {
+      text-decoration: underline dotted #e50914;
+      text-underline-offset: 3px;
+  }
 }
  </style>
 </head>

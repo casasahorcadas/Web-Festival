@@ -150,7 +150,11 @@
     @media (max-width: 768px) {
       .ficha-cuerpo { grid-template-columns: 1fr; }
       .foto-resena { max-width: 260px; margin: 0 auto; }
-      .sello { position: static; display: inline-block; margin-bottom: 1rem; }
+      .sello { position: static; display: inline-block; margin-bottom: 1rem; font-size: .7rem; }
+      .visor { padding: .75rem .5rem; }
+      .ficha { padding: 1.25rem 1rem 1.25rem; }
+      .ficha-cabecera { flex-wrap: wrap; gap: .25rem; padding-right: 2.5rem; font-size: .8rem; }
+      .ficha h3 { font-size: 1.25rem; }
     }
 
     /* ======== AÑADIDOS PARA LAS FICHAS AMPLIADAS ======== */
@@ -228,14 +232,19 @@
     .cartel:nth-child(3n+1) { --giro: -1.5deg; }
     .cartel:nth-child(3n+2) { --giro: 1deg; }
     .cartel:nth-child(3n)   { --giro: -0.5deg; }
-    .cartel:hover, .cartel:focus-visible {
+    .cartel:focus-visible {
+      transform: rotate(0deg) scale(1.03);
+      outline: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+    .cartel:hover {
       transform: rotate(0deg) scale(1.03);
       box-shadow: 0 14px 30px rgba(229,9,20,.35);
-      outline: none;
+    }
     }
     .se-busca {
       font-family: 'Special Elite', serif;
-      font-size: 2rem;
+      font-size: 2.1rem;
       line-height: 1;
       margin-top: .6rem;
       letter-spacing: 2px;
@@ -295,6 +304,8 @@
       justify-content: center;
       padding: 2rem 1rem;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
     }
     .visor.abierto { display: flex; animation: aparecer .25s ease; }
     @keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
@@ -310,7 +321,7 @@
     }
     .cerrar {
       position: absolute;
-      top: -14px; right: -10px;
+      top: 8px; right: 8px;
       z-index: 2;
       width: 40px; height: 40px;
       border-radius: 50%;
