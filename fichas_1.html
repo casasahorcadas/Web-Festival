@@ -9,7 +9,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Fuente tipo máquina de escribir -->
-  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rye&family=Special+Elite&display=swap" rel="stylesheet">
 
   <!-- Iconos Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -184,6 +184,148 @@
       margin-top: .8rem;
     }
     .datos li.motivo .etiqueta { color: #ff4d4d; }
+
+    /* ======== CARTELES «SE BUSCA» ======== */
+    .intro h2.banda {
+      font-family: 'Rye', serif;
+      font-size: 2rem;
+      letter-spacing: 2px;
+    }
+    .carteles {
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 0 2rem 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+    .cartel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      color: #3b2314;
+      padding: 1.1rem 1rem 1.2rem;
+      cursor: pointer;
+      border: none;
+      /* papel viejo con bordes quemados */
+      background:
+        radial-gradient(ellipse at center, rgba(255,240,200,0) 55%, rgba(120,70,20,.45) 100%),
+        linear-gradient(135deg, #e9d3a5 0%, #dcbf86 45%, #e7cf9c 70%, #cfae70 100%);
+      box-shadow: 0 8px 20px rgba(0,0,0,.6), inset 0 0 30px rgba(90,50,10,.35);
+      transform: rotate(var(--giro, 0deg));
+      transition: transform .25s ease, box-shadow .25s ease;
+      position: relative;
+    }
+    .cartel::before {            /* chincheta */
+      content: "";
+      position: absolute;
+      top: 8px; left: 50%;
+      width: 12px; height: 12px;
+      margin-left: -6px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #bbb, #444);
+      box-shadow: 0 2px 3px rgba(0,0,0,.6);
+    }
+    .cartel:nth-child(3n+1) { --giro: -1.5deg; }
+    .cartel:nth-child(3n+2) { --giro: 1deg; }
+    .cartel:nth-child(3n)   { --giro: -0.5deg; }
+    .cartel:hover, .cartel:focus-visible {
+      transform: rotate(0deg) scale(1.03);
+      box-shadow: 0 14px 30px rgba(229,9,20,.35), inset 0 0 30px rgba(90,50,10,.35);
+      outline: none;
+    }
+    .se-busca {
+      font-family: 'Rye', serif;
+      font-size: 2.1rem;
+      line-height: 1;
+      margin-top: .6rem;
+      letter-spacing: 2px;
+    }
+    .subtitulo {
+      font-family: 'Rye', serif;
+      font-size: .85rem;
+      letter-spacing: 3px;
+      border-top: 2px solid #3b2314;
+      border-bottom: 2px solid #3b2314;
+      padding: .1rem .6rem;
+      margin: .4rem 0 .8rem;
+    }
+    .marco {
+      display: block;
+      width: 100%;
+      border: 3px solid #3b2314;
+      padding: 4px;
+      background: rgba(255,255,255,.15);
+    }
+    .marco img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+      filter: sepia(.85) contrast(1.1) brightness(.95);
+    }
+    .marco .foto-vacia { height: 230px; color: #5a3a20; }
+    .nombre-cartel {
+      font-family: 'Rye', serif;
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      margin-top: .7rem;
+      line-height: 1.2;
+    }
+    .alias-cartel {
+      font-style: italic;
+      font-size: .95rem;
+      margin-top: .3rem;
+    }
+    .pie-cartel {
+      font-family: 'Rye', serif;
+      font-size: .75rem;
+      letter-spacing: 2px;
+      margin-top: .6rem;
+      color: #8b0000;
+      text-transform: uppercase;
+    }
+
+    /* ======== EXPEDIENTE DESPLEGADO ======== */
+    .visor {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0,0,0,.8);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 2rem 1rem;
+      overflow-y: auto;
+    }
+    .visor.abierto { display: flex; animation: aparecer .25s ease; }
+    @keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+    .visor-caja {
+      position: relative;
+      width: 100%;
+      max-width: 60rem;
+      animation: desplegar .3s ease;
+    }
+    @keyframes desplegar {
+      from { transform: translateY(-20px) scale(.97); opacity: 0; }
+      to   { transform: none; opacity: 1; }
+    }
+    .cerrar {
+      position: absolute;
+      top: -14px; right: -10px;
+      z-index: 2;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: #e50914;
+      color: #fff;
+      font-size: 1.6rem;
+      line-height: 1;
+      box-shadow: 0 4px 10px rgba(0,0,0,.5);
+    }
+    .cerrar:hover { background: #b00710; }
+    .datos .parrafo { display: block; }
+    .datos .parrafo + .parrafo { margin-top: .5rem; }
   </style>
 </head>
 <body class="bg-black text-white">
@@ -231,14 +373,22 @@
 
 <!-- ======== INTRODUCCIÓN ======== -->
 <section class="intro">
-  <h2>ARCHIVO CRIMINAL DE LAS CASAS AHORCADAS</h2>
-  
+  <h2 class="banda">LA BANDA DE LAS CASAS AHORCADAS</h2>
+    <h2 class="mt-2">27 sospechosos en busca y captura. Pincha en cada cartel para abrir su expediente policial.</p>
 </section>
 
-<!-- ======== FICHAS DE AUTORES ======== -->
+<!-- ======== CARTELES «SE BUSCA» ======== -->
 <main>
-  <div id="expediente" class="expediente"></div>
+  <div id="carteles" class="carteles"></div>
 </main>
+
+<!-- ======== EXPEDIENTE DESPLEGADO ======== -->
+<div id="visor" class="visor" aria-hidden="true">
+  <div class="visor-caja" role="dialog" aria-modal="true" aria-label="Expediente policial">
+    <button id="cerrar" class="cerrar" title="Cerrar expediente">&times;</button>
+    <div id="expediente"></div>
+  </div>
+</div>
 
 <script>
   /* Cada ficha:
@@ -971,48 +1121,81 @@
   autores.sort((x, y) => x.apellido.localeCompare(y.apellido, "es", { sensitivity: "base" }));
 
   const lista = items => `<ul class="obras">${items.map(t => `<li>${t}</li>`).join("")}</ul>`;
+  const sinFoto = `onerror="this.outerHTML='<div class=&quot;foto-vacia&quot;>FOTO DE<br>RESEÑA</div>'"`;
 
-  const contenedor = document.getElementById("expediente");
-
-  autores.forEach((a, i) => {
-    const num = String(i + 1).padStart(3, "0");
-
+  /* Ficha policial completa de un autor */
+  function fichaHTML(a, num) {
     const antecedentes = a.antecedentes.map(g =>
       (g.titulo ? `<div class="grupo">${g.titulo}</div>` : "") + lista(g.items)
     ).join("");
-
     const condenas = Array.isArray(a.condenas) ? lista(a.condenas) : a.condenas;
 
-    const ficha = document.createElement("section");
-    ficha.className = "ficha";
-    ficha.innerHTML = `
-      <div class="ficha-cabecera">
-        <span>FICHA POLICIAL</span>
-        <span class="num">EXPEDIENTE ${num}</span>
-      </div>
-      <div class="sello">LAS CASAS AHORCADAS</div>
-      <div class="ficha-cuerpo">
-        <div class="foto-resena">
-          <img src="${a.foto}" alt="${a.nombre}"
-               onerror="this.outerHTML='<div class=&quot;foto-vacia&quot;>FOTO DE<br>RESEÑA</div>'">
-          <div class="placa">${a.nombre}</div>
+    return `
+      <section class="ficha">
+        <div class="ficha-cabecera">
+          <span>FICHA POLICIAL</span>
+          <span class="num">EXPEDIENTE ${num}</span>
         </div>
-        <div>
-          <h3>${a.nombre}</h3>
-          <p class="alias">Alias: ${a.alias}</p>
-          <ul class="datos">
-            <li><span class="etiqueta">Nombre y apellidos:</span>${a.completo}</li>
-            ${a.nacimiento ? `<li><span class="etiqueta">Nacimiento:</span>${a.nacimiento}</li>` : ""}
-            <li><span class="etiqueta">Historial delictivo:</span>${a.historial.map(p => `<p style="display:inline">${p}</p>`).join("<br><br>")}</li>
-            <li><span class="etiqueta">Modus operandi:</span>${a.modus}</li>
-            <li><span class="etiqueta">${a.etiquetaAntecedentes || "Principales antecedentes criminales:"}</span>${antecedentes}</li>
-            ${condenas ? `<li><span class="etiqueta">Condenas en firme:</span>${condenas}</li>` : ""}
-            <li class="motivo"><span class="etiqueta">Motivo de su búsqueda en Cuenca:</span>${a.motivo}</li>
-          </ul>
+        <div class="sello">LAS CASAS AHORCADAS</div>
+        <div class="ficha-cuerpo">
+          <div class="foto-resena">
+            <img src="${a.foto}" alt="${a.nombre}" ${sinFoto}>
+            
+          </div>
+          <div>
+            <h3>${a.nombre}</h3>
+            <p class="alias">Alias: ${a.alias}</p>
+            <ul class="datos">
+              <li><span class="etiqueta">Nombre y apellidos:</span>${a.completo}</li>
+              ${a.nacimiento ? `<li><span class="etiqueta">Nacimiento:</span>${a.nacimiento}</li>` : ""}
+              <li><span class="etiqueta">Historial delictivo:</span>${a.historial.map(p => `<span class="parrafo">${p}</span>`).join("")}</li>
+              <li><span class="etiqueta">Modus operandi:</span>${a.modus}</li>
+              <li><span class="etiqueta">${a.etiquetaAntecedentes || "Principales antecedentes criminales:"}</span>${antecedentes}</li>
+              ${condenas ? `<li><span class="etiqueta">Condenas en firme:</span>${condenas}</li>` : ""}
+              <li class="motivo"><span class="etiqueta">Motivo de su búsqueda en Cuenca:</span>${a.motivo}</li>
+            </ul>
+          </div>
         </div>
-      </div>`;
-    contenedor.appendChild(ficha);
+      </section>`;
+  }
+
+  /* Carteles «SE BUSCA» */
+  const carteles = document.getElementById("carteles");
+  const visor = document.getElementById("visor");
+  const expediente = document.getElementById("expediente");
+
+  function abrir(i) {
+    expediente.innerHTML = fichaHTML(autores[i], String(i + 1).padStart(3, "0"));
+    visor.classList.add("abierto");
+    visor.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    visor.querySelector(".visor-caja").scrollTop = 0;
+  }
+  function cerrar() {
+    visor.classList.remove("abierto");
+    visor.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  autores.forEach((a, i) => {
+    const cartel = document.createElement("button");
+    cartel.className = "cartel";
+    cartel.type = "button";
+    cartel.title = "Abrir el expediente de " + a.nombre;
+    cartel.innerHTML = `
+      <span class="se-busca">SE BUSCA</span>
+      <span class="subtitulo">VIVO O LEÍDO</span>
+      <span class="marco"><img src="${a.foto}" alt="${a.nombre}" ${sinFoto}></span>
+      <span class="nombre-cartel">${a.nombre}</span>
+      <span class="alias-cartel">«${a.alias.replace(/\.$/, "")}»</span>
+      <span class="pie-cartel">Expediente ${String(i + 1).padStart(3, "0")}</span>`;
+    cartel.addEventListener("click", () => abrir(i));
+    carteles.appendChild(cartel);
   });
+
+  document.getElementById("cerrar").addEventListener("click", cerrar);
+  visor.addEventListener("click", e => { if (e.target === visor) cerrar(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
 </script>
 
 <!-- FOOTER -->
