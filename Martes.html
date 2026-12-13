@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Festival de Novela Negra 2027</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fuente tipo máquina de escribir -->
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+
+  <!-- Iconos Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="icon" href="img/Logo.jpg">
+
+  <style>
+    /* Mantener la fuente en todo el sitio */
+    body { font-family: 'Special Elite', serif; }
+    .site-title { letter-spacing: 1px; }
+    @media (max-width: 640px) {
+      .site-title { font-size: 1.15rem; }
+      .site-subtitle { font-size: 1rem; color: #e50914; }
+    }
+    .texto_completo{
+      background-color: white;
+      color:black;
+    }
+    
+/* El contenedor principal usa flexbox para organizar sus hijos */
+/* Contenedor general en tres columnas */
+.tres-columnas-layout {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-left: 40px;   /* Elimina el margen izquierdo */
+    padding-right: 30px;  /* Elimina el margen derecho */
+    padding-top: 15px; /* Mantiene el margen superior/inferior si lo deseas */
+    padding-bottom: 25px;
+}
+
+/* Todas las columnas comparten base */
+.columna {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Columnas 1 y 2 – texto principal */
+.main-content-wrapper {
+    flex: 1;
+    display: flex;
+    gap: 20px;
+    
+}
+
+.content {
+    flex: 1;            /* El texto usa TODO el espacio central */
+    min-width: 0;       /* Permite que se reduzca correctamente */
+}
+.content_h1 {
+    font-size: 2rem;
+    color: red;
+    margin-bottom: 20px;
+}
+
+.content_h2 {
+    font-size: 1rem;
+    background-color: #e50914;
+    color: white;
+     /* 1. Convierte el bloque en línea para que el fondo siga al texto */
+    display: inline-block;
+    max-width: 550px;
+    
+    /* 2. Controla el espacio entre líneas para cerrar el hueco blanco */
+    line-height: 1.5; 
+    
+    /* 3. Clonar el diseño en cada salto de línea */
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    
+    /* 4. El truco: box-shadow del mismo color para rellenar espacios */
+    padding: 0.6rem 0;
+    box-shadow: 0.5rem 0 0 #e50914, -0.5rem 0 0 #e50914;
+    margin-bottom: 10px;
+        
+}
+@media (max-width: 640px) {
+  .content_h2 {
+    max-width: 100%;
+    font-size: 0.95rem;
+  }
+}
+.content_h3 {
+    font-size: 1rem;
+    color: red;
+    margin-bottom: 5px;    
+}
+
+   /*  */
+/* Columna 3 – derecha */
+.sidebar-right {
+    width: 110px;       /* Aquí decides qué tan grande quieres las imágenes */
+    flex-shrink: 0;     /* No se encoge */
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+/* Imagen del logo */
+.sidebar-right img {
+    width: 100%;        /* Aumenta o reduce automáticamente */
+    height: auto;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+}
+
+
+
+.only-desktop {
+  display: none !important;
+}
+
+@media (min-width: 1024px) {
+  .only-desktop {
+    display: flex !important;
+  }
+}
+
+/* ----------- MÓVIL / TABLET ----------- */
+@media (max-width: 1024px) {
+    
+    /* Las columnas pasan a estar una debajo de la otra */
+    .tres-columnas-layout {
+        flex-direction: column;
+        padding: 0 15px;
+    }
+
+    .main-content-wrapper {
+        flex-direction: column;
+    }
+
+    /* Las columnas se estiran a ancho completo del móvil */
+    .sidebar,
+    .content,
+    .sidebar-right {
+        width: 100%;
+    }
+
+    /* Un poco más de espacio entre bloques */
+    .sidebar-right {
+        margin-bottom: 25px;
+    }
+
+    /* Las imágenes se mantienen grandes y fluidas */
+    .sidebar-right img
+     {
+        width: 100%;
+        height: auto;
+    }
+}
+.texto {
+      background-color: white;
+      font-family: Arial, Helvetica, sans-serif;
+      margin-left: 1px;
+      margin-right: 10px;
+    }
+
+   
+
+ </style>
+</head>
+<body class="bg-black text-white">
+
+  <!-- HEADER -->
+<header class="px-8 py-4 max-w-8xl mx-auto">
+  <div class="grid grid-cols-1 md:grid-cols-3 items-center px-8 py-4 relative">
+
+    <!-- Logo izquierda -->
+    <div class="flex-shrink-0 flex justify-center md:justify-start">
+      <img
+        src="img/Logo.jpg"
+        alt="Logo del Club"
+        class="w-40 h-40 object-contain"
+      />
+    </div>
+
+    <!-- Texto centrado -->
+    <div class="text-center">
+      <h1 class="text-lg md:text-2xl text-white leading-tight">
+        XIV FESTIVAL INTERNACIONAL <br>
+        <span class="text-[#e50914] md:text-2xl">
+          DE NOVELA NEGRA Y CRIMINAL<br>
+          <strong>MARTES 16 DE FEBRERO 2027</strong>
+        </span>
+      </h1>
+    </div>
+
+    <!-- Redes derecha -->
+    <div class="flex justify-center md:justify-end gap-4 text-2xl md:pr-8">
+      <a href="https://www.facebook.com/p/Las-Casas-Ahorcadas-100064629131887/?locale=es_ES"
+         target="_blank" class="text-white hover:text-blue-500">
+        <i class="fab fa-facebook fa-lg"></i>
+      </a>
+      <a href="https://www.instagram.com/lascasasahorcadas/"
+         target="_blank" class="text-white hover:text-pink-500">
+        <i class="fab fa-instagram fa-lg"></i>
+      </a>
+      <a href="https://x.com/CasasAhorcadas"
+         target="_blank" class="text-white hover:text-sky-400">
+        <i class="fab fa-x-twitter fa-lg"></i>
+      </a>
+    </div>
+
+  </div>
+</header>
+
+<!-- MARTES -->
+<div class="texto_completo">
+<div class="container tres-columnas-layout">
+
+  <!-- Contenedor para las columnas de contenido -->
+  <div class="main-content-wrapper">
+
+      <!-- Tarde -->
+      <div class="content columna">
+        <h3 class="content_h3 text-xl">
+           <strong>SALÓN DE ACTOS DEL CENTRO CULTURAL AGUIRRE</strong>
+        </h3>
+        <h2 class="content_h2 py-3">
+               DÍAS DE CINE... NEGRO: UN PRÓLOGO DE PELÍCULA
+        </h2>
+        <p class="texto md:text-xl text-justify py-2">
+           <strong>18:00h: Proyección: <em>Palabras para un fin del mundo</em>.</strong>
+        </p>
+        <p class="texto md:text-xl text-justify py-2">
+           ¿Murió Unamuno o lo murieron? Antes de que se apaguen las luces del festival, las apagamos nosotros para ver el documental de <strong>Manuel Menchón</strong>.
+        </p>
+        <p class="texto md:text-xl text-justify py-2">
+           <strong>19:30h: Cinefórum: Venceréis, pero no convenceréis: 90 años de la doble muerte de Unamuno.</strong>
+        </p>
+        <p class="texto md:text-xl text-justify py-2">
+           ¿Fue el último día de 1936 también el último de don Miguel, o alguien le ayudó a despedirse? Lo debatimos con el director <strong>Manuel Menchón</strong> y el escritor <strong>Luis García Jambrina</strong>, autores de <em>La doble muerte de Unamuno</em>.
+        </p>
+        <p class="texto md:text-xl text-justify py-2">
+           <strong>20:15h: Firma de ejemplares.</strong>
+        </p>
+        <p class="texto md:text-xl text-justify py-2">
+           <strong>Manuel Menchón</strong> y <strong>Luis García Jambrina</strong>.
+        </p>
+        <p class="texto hidden md:flex md:text-xl py-5">   
+           <strong>Colaboran:</strong>
+        </p>
+         <div class="hidden md:flex flex-wrap justify-center items-center gap-4 md:gap-6">
+        <img src="img/logos/1. UCLM.jpg" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/3. SERcuenca.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
+        <img src="img/logos/Logo_Toro.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
+        <img src="img/logos/Logo_Graficas.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
+       </div>
+      </div> <!-- Fin Tarde -->
+
+  <!-- Columna 3 (Patrocinadores) No visible en móvil-->
+    <div class="only-desktop sidebar-right columna flex-col items-center">
+      <p class="text-xl mb-4">
+           <strong>Patrocinan: <br></strong>
+      </p>
+      <img src="img/logos/1. Junta de Comunidades de Castilla-La Mancha.PNG" class="sidebar-right">
+      <img src="img/logos/Logo_Junta_Quijote.png" class="sidebar-right">
+      <img src="img/logos/Logo Diputacion PNG.png" class="sidebar-right">
+      <img src="img/logos/Consorcio_color.jpg" class="sidebar-right">
+      <img src="img/logos/2. Ayuntamiento.jpg" class="sidebar-right">
+      <img src="img/logos/LOGO_COLOR_VISIO╠üN_Y_AUDICION_pastilla_CMYK.png" class="sidebar-right">
+      <img src="img/logos/Logo masfarne 2023.JPG" class="sidebar-right">
+     <img src="img/logos/4. Patronato.jpg" class="sidebar-right">
+     </div>
+  </div> <!-- Cierra main content wrapper-->
+</div> <!-- Cierra container tres columnas layout-->
+</div> <!-- Cierra texto completo-->
+
+
+
+<footer class="md:hidden flex flex-col md:flex-row items-start justify-between px-10 py-6 mt-10 bg-white text-black">
+
+  <!-- Contenedor logos -->
+  <div class="md:hidden w-full flex flex-col gap-8">
+
+    <!-- Patrocinan -->
+     
+    <div class="w-full flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6">
+      <span class="colaboran font-bold text-lg md:text-xl whitespace-nowrap">
+        Patrocinan:
+      </span>
+
+      <div class="flex flex-wrap justify-center items-center gap-4 md:gap-6">
+        <img src="img/logos/1. Junta de Comunidades de Castilla-La Mancha.PNG" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/Logo_Junta_Quijote.png" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/Logo Diputacion PNG.png" class="h-14 md:h-18 object-contain" loading="lazy">
+        <img src="img/logos/Consorcio_color.jpg" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/2. Ayuntamiento.jpg" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/LOGO_COLOR_VISIO╠üN_Y_AUDICION_pastilla_CMYK.png" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/Logo masfarne 2023.JPG" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/4. Patronato.jpg" class="h-12 md:h-16 object-contain" loading="lazy">
+      </div>
+    </div>
+
+    <!-- Colaboran -->
+    <div class="w-full flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6">
+      <span class="colaboran font-bold text-lg md:text-xl whitespace-nowrap">
+        Colaboran:
+      </span>
+
+      <div class="flex flex-wrap justify-center items-center gap-4 md:gap-6">
+        <img src="img/logos/1. UCLM.jpg" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/3. SERcuenca.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
+        <img src="img/logos/Logo_Toro.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
+        <img src="img/logos/Logo_Graficas.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
+      </div>
+    </div>
+
+  </div>
+
+</footer>
+      <!-- Botón volver a inicio -->
+      <a
+       href="#"
+       onclick="history.back(); return false;"
+       class="
+        fixed
+        top-5 right-5
+        md:top-32 md:right-5
+        z-50
+        bg-red-600
+        p-4
+        rounded-full
+        shadow-lg
+        hover:bg-red-700
+        transition
+      "
+      title="Volver"
+      >
+      <svg
+        viewBox="0 0 24 24"
+        class="w-8 h-8 text-white"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+      </a>
+</body>
+</html>

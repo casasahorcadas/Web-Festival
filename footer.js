@@ -37,9 +37,7 @@
 
       <div class="flex flex-wrap justify-center items-center gap-4 md:gap-6">
         <img src="img/logos/1. UCLM.jpg" class="h-12 md:h-16 object-contain" loading="lazy">
-        <img src="img/logos/mupa def.jpg" class="h-12 md:h-16 object-contain" loading="lazy">
         <img src="img/logos/3. SERcuenca.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
-        <img src="img/logos/Logo_TV.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
         <img src="img/logos/Logo_Toro.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
         <img src="img/logos/Logo_Graficas.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
       </div>
