@@ -234,8 +234,8 @@
       outline: none;
     }
     .se-busca {
-      font-family: 'Rye', serif;
-      font-size: 2.1rem;
+      font-family: 'Special Elite', serif;
+      font-size: 2rem;
       line-height: 1;
       margin-top: .6rem;
       letter-spacing: 2px;
@@ -371,6 +371,7 @@
 <!-- ======== INTRODUCCIÓN ======== -->
 <section class="intro">
   <h2 class="banda">LA BANDA DE LAS CASAS AHORCADAS</h2>
+  
 </section>
 
 <!-- ======== CARTELES «SE BUSCA» ======== -->
@@ -1136,6 +1137,7 @@
         <div class="ficha-cuerpo">
           <div class="foto-resena">
             <img src="${a.foto}" alt="${a.nombre}" ${sinFoto}>
+            <div class="placa">${a.nombre}</div>
           </div>
           <div>
             <h3>${a.nombre}</h3>
@@ -1167,6 +1169,9 @@
     visor.querySelector(".visor-caja").scrollTop = 0;
   }
   function cerrar() {
+    /* Si se llegó desde el programa, al cerrar se vuelve a él */
+    if (vieneDelPrograma) { history.back(); return; }
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
     visor.classList.remove("abierto");
     visor.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
@@ -1185,6 +1190,19 @@
     cartel.addEventListener("click", () => abrir(i));
     carteles.appendChild(cartel);
   });
+
+  /* Enlaces directos desde otras páginas: fichas_1.html#garcia-jambrina abre esa ficha */
+  const slug = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                     .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  let vieneDelPrograma = false;   /* la ficha se abrió desde un enlace de otra página */
+  function abrirDesdeEnlace() {
+    const buscado = decodeURIComponent(location.hash.slice(1));
+    const i = autores.findIndex(a => slug(a.apellido) === buscado);
+    if (i >= 0) abrir(i);
+  }
+  if (location.hash && history.length > 1) vieneDelPrograma = true;
+  abrirDesdeEnlace();
+  window.addEventListener("hashchange", abrirDesdeEnlace);
 
   document.getElementById("cerrar").addEventListener("click", cerrar);
   visor.addEventListener("click", e => { if (e.target === visor) cerrar(); });
