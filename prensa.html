@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prensa · Festival de Novela Negra 2027</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fuente tipo máquina de escribir -->
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+
+  <!-- Iconos Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="icon" href="img/Logo.jpg">
+
+  <style>
+    /* Mantener la fuente en todo el sitio */
+    body { font-family: 'Special Elite', serif; }
+    .site-title { letter-spacing: 1px; }
+    @media (max-width: 640px) {
+      .site-title { font-size: 1.15rem; }
+      .site-subtitle { font-size: 1rem; color: #e50914; }
+    }
+    .texto_completo{
+      background-color: white;
+      color:black;
+    }
+    
+/* El contenedor principal usa flexbox para organizar sus hijos */
+/* Contenedor general en tres columnas */
+.tres-columnas-layout {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-left: 40px;   /* Elimina el margen izquierdo */
+    padding-right: 30px;  /* Elimina el margen derecho */
+    padding-top: 15px; /* Mantiene el margen superior/inferior si lo deseas */
+    padding-bottom: 25px;
+}
+
+/* Todas las columnas comparten base */
+.columna {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Columnas 1 y 2 – texto principal */
+.main-content-wrapper {
+    flex: 1;
+    display: flex;
+    gap: 20px;
+    
+}
+
+.content {
+    flex: 1;            /* El texto usa TODO el espacio central */
+    min-width: 0;       /* Permite que se reduzca correctamente */
+}
+.content_h1 {
+    font-size: 2rem;
+    color: red;
+    margin-bottom: 20px;
+}
+
+.content_h2 {
+    font-size: 1rem;
+    background-color: #e50914;
+    color: white;
+     /* 1. Convierte el bloque en línea para que el fondo siga al texto */
+    display: inline-block;
+    max-width: 550px;
+    
+    /* 2. Controla el espacio entre líneas para cerrar el hueco blanco */
+    line-height: 1.5; 
+    
+    /* 3. Clonar el diseño en cada salto de línea */
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    
+    /* 4. El truco: box-shadow del mismo color para rellenar espacios */
+    padding: 0.6rem 0;
+    box-shadow: 0.5rem 0 0 #e50914, -0.5rem 0 0 #e50914;
+    margin-bottom: 10px;
+        
+}
+@media (max-width: 640px) {
+  .content_h2 {
+    max-width: 100%;
+    font-size: 0.95rem;
+  }
+}
+.content_h3 {
+    font-size: 1rem;
+    color: red;
+    margin-bottom: 5px;    
+}
+
+   /*  */
+/* Columna 3 – derecha */
+.sidebar-right {
+    width: 110px;       /* Aquí decides qué tan grande quieres las imágenes */
+    flex-shrink: 0;     /* No se encoge */
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+/* Imagen del logo */
+.sidebar-right img {
+    width: 100%;        /* Aumenta o reduce automáticamente */
+    height: auto;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+}
+
+
+
+.only-desktop {
+  display: none !important;
+}
+
+@media (min-width: 1024px) {
+  .only-desktop {
+    display: flex !important;
+  }
+}
+
+/* ----------- MÓVIL / TABLET ----------- */
+@media (max-width: 1024px) {
+    
+    /* Las columnas pasan a estar una debajo de la otra */
+    .tres-columnas-layout {
+        flex-direction: column;
+        padding: 0 15px;
+    }
+
+    .main-content-wrapper {
+        flex-direction: column;
+    }
+
+    /* Las columnas se estiran a ancho completo del móvil */
+    .sidebar,
+    .content,
+    .sidebar-right {
+        width: 100%;
+    }
+
+    /* Un poco más de espacio entre bloques */
+    .sidebar-right {
+        margin-bottom: 25px;
+    }
+
+    /* Las imágenes se mantienen grandes y fluidas */
+    .sidebar-right img
+     {
+        width: 100%;
+        height: auto;
+    }
+}
+.texto {
+      background-color: white;
+      font-family: Arial, Helvetica, sans-serif;
+      margin-left: 1px;
+      margin-right: 10px;
+    }
+
+   
+
+
+/* Autores enlazados con su ficha policial */
+.autor-link {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+.autor-link strong {
+    transition: font-size .2s ease, color .2s ease;
+}
+/* Solo con ratón: en móviles el efecto obligaba a tocar dos veces */
+@media (hover: hover) and (pointer: fine) {
+  .autor-link:hover strong,
+  .autor-link:focus-visible strong {
+      font-size: calc(1em + 2pt);   /* crece dos puntos al pasar por encima */
+      color: #e50914;
+  }
+}
+/* En pantallas táctiles, los nombres enlazados se distinguen por un subrayado */
+@media (hover: none) {
+  .autor-link strong {
+      text-decoration: underline dotted #e50914;
+      text-underline-offset: 3px;
+  }
+}
+
+/* ======== NOTICIAS DE PRENSA ======== */
+.noticia-prensa {
+    max-width: 52rem;
+    padding: 1.2rem 0 1.4rem;
+    border-bottom: 1px solid #ddd;
+}
+.noticia-prensa:last-of-type { border-bottom: none; }
+.titular-prensa {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #000;
+    line-height: 1.3;
+    text-transform: uppercase;
+    margin-bottom: .25rem;
+}
+.fecha-prensa {
+    font-size: .9rem;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: .6rem;
+}
+.texto-prensa {
+    font-size: .95rem;
+    line-height: 1.55;
+    padding: .25rem 0;
+}
+/* Enlaces a los medios */
+.prensa-link {
+    color: #e50914;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.prensa-link:hover { color: #a3060e; }
+ </style>
+</head>
+<body class="bg-black text-white">
+
+  <!-- HEADER -->
+<header class="px-8 py-4 max-w-8xl mx-auto">
+  <div class="grid grid-cols-1 md:grid-cols-3 items-center px-8 py-4 relative">
+
+    <!-- Logo izquierda -->
+    <div class="flex-shrink-0 flex justify-center md:justify-start">
+      <img
+        src="img/Logo.jpg"
+        alt="Logo del Club"
+        class="w-40 h-40 object-contain"
+      />
+    </div>
+
+    <!-- Texto centrado -->
+    <div class="text-center">
+      <h1 class="text-lg md:text-2xl text-white leading-tight">
+        XIV FESTIVAL INTERNACIONAL <br>
+        <span class="text-[#e50914] md:text-2xl">
+          DE NOVELA NEGRA Y CRIMINAL<br>
+          <strong>EL FESTIVAL EN LA PRENSA</strong>
+        </span>
+      </h1>
+    </div>
+
+    <!-- Redes derecha -->
+    <div class="flex justify-center md:justify-end gap-4 text-2xl md:pr-8">
+      <a href="https://www.facebook.com/p/Las-Casas-Ahorcadas-100064629131887/?locale=es_ES"
+         target="_blank" class="text-white hover:text-blue-500">
+        <i class="fab fa-facebook fa-lg"></i>
+      </a>
+      <a href="https://www.instagram.com/lascasasahorcadas/"
+         target="_blank" class="text-white hover:text-pink-500">
+        <i class="fab fa-instagram fa-lg"></i>
+      </a>
+      <a href="https://x.com/CasasAhorcadas"
+         target="_blank" class="text-white hover:text-sky-400">
+        <i class="fab fa-x-twitter fa-lg"></i>
+      </a>
+    </div>
+
+  </div>
+</header>
+
+<!-- PRENSA -->
+<div class="texto_completo">
+<div class="container tres-columnas-layout">
+
+  <!-- Contenedor para las columnas de contenido -->
+  <div class="main-content-wrapper">
+
+      <!-- Noticias -->
+      <div class="content columna">
+        <article class="noticia-prensa">
+        <h2 class="titular-prensa">JANICE HALLETT, GRAN INVITADA INTERNACIONAL DE 2027</h2>
+        <p class="fecha-prensa">10 DE NOVIEMBRE DE 2026</p>
+        <p class="texto texto-prensa text-justify">
+           La autora británica <a class="autor-link" href="autores.html#hallett" title="Ver la ficha de Janice Hallett"><strong>Janice Hallett</strong></a> es la tercera confirmación del festival y su principal invitada internacional. Estará en Cuenca el 19 y el 20 de febrero para presentar sus novelas y encontrarse con los lectores. La prensa recuerda que su debut, <em>La apelación</em>, fue el segundo libro más vendido del Reino Unido en 2021 y destaca su forma de contar las historias con correos electrónicos y mensajes de WhatsApp.
+        </p>
+        <p class="texto texto-prensa">
+           <strong>Leer la noticia en:</strong> <a class="prensa-link" href="https://www.cuencanews.es/noticia/116424/cuenca/la-escritora-britanica-janice-hallett-sera-la-gran-invitada-internacional-de-las-casas-ahorcadas-en-2027.html" target="_blank" rel="noopener">Cuenca News</a> · <a class="prensa-link" href="https://www.lacerca.com/noticias/cuenca/janice-hallett-pondra-internacional-festival-casas-ahorcadas-2027-836566-1.html" target="_blank" rel="noopener">La Cerca</a> · <a class="prensa-link" href="https://ociocuenca.es/janice-hallett-festival-novela-negra-casas-ahorcadas-cuenca-2027/" target="_blank" rel="noopener">Ociocuenca</a> · <a class="prensa-link" href="https://torrijostoday.com/castilla-la-mancha/janice-hallett-pondra-el-toque-internacional-al-festival-de-las-casas-ahorcadas-de-2027/" target="_blank" rel="noopener">Torrijos Today</a>
+        </p>
+        </article>
+        <article class="noticia-prensa">
+        <h2 class="titular-prensa">DOLORES REDONDO, PRIMERA GRAN AUTORA CONFIRMADA</h2>
+        <p class="fecha-prensa">31 DE OCTUBRE DE 2026</p>
+        <p class="texto texto-prensa text-justify">
+           <a class="autor-link" href="autores.html#redondo" title="Ver la ficha de Dolores Redondo"><strong>Dolores Redondo</strong></a>, Premio Planeta 2016 y autora de la trilogía del Baztán, abre el cartel de la XIV edición. Participará en la jornada inaugural del 17 de febrero, en la que presentará su nueva novela, <em>Todas las noches, todas las ciudades</em>. Ese mismo día <a class="autor-link" href="autores.html#cervantes" title="Ver la ficha de Pere Cervantes"><strong>Pere Cervantes</strong></a> pronunciará el pregón.
+        </p>
+        <p class="texto texto-prensa">
+           <strong>Leer la noticia en:</strong> <a class="prensa-link" href="https://www.cuencanews.es/noticia/116241/cuenca/la-autora-de-la-trilogia-del-baztan-inaugurara-el-festival-de-novela-negra-de-cuenca-en-2027.html" target="_blank" rel="noopener">Cuenca News</a> · <a class="prensa-link" href="https://www.vocesdecuenca.com/culturayvida/dolores-redondo-primera-gran-autora-confirmada-para-el-festival-las-casas-ahorcadas-de-2027/" target="_blank" rel="noopener">Voces de Cuenca</a> · <a class="prensa-link" href="https://ociocuenca.es/dolores-redondo-festival-novela-negra-casas-ahorcadas-cuenca-2027/" target="_blank" rel="noopener">Ociocuenca</a> · <a class="prensa-link" href="https://www.clm24.es/provincias/cuenca/dolores-redondo-primera-confirmada-casas-ahorcadas-cuenca/20261031134029484960.html" target="_blank" rel="noopener">CLM24</a> · <a class="prensa-link" href="https://torrijostoday.com/castilla-la-mancha/dolores-redondo-primera-confirmada-para-la-14a-edicion-del-festival-de-las-casas-ahorcadas-de-cuenca/" target="_blank" rel="noopener">Torrijos Today</a>
+        </p>
+        </article>
+        <article class="noticia-prensa">
+        <h2 class="titular-prensa">PERE CERVANTES GANA EL TORMO NEGRO MASFARNÉ 2026</h2>
+        <p class="fecha-prensa">5 DE SEPTIEMBRE DE 2026</p>
+        <p class="texto texto-prensa text-justify">
+           Los socios de Las Casas Ahorcadas eligieron <em>Me olvidé del cielo</em>, de <a class="autor-link" href="autores.html#cervantes" title="Ver la ficha de Pere Cervantes"><strong>Pere Cervantes</strong></a>, por delante de Pedro Feijoo, Gianrico Carofiglio y Leonardo Padura. El fallo se conoció en la apertura del nuevo curso del club, en la Biblioteca Fermín Caballero. El premio, dotado con 1.500 euros y patrocinado por Masfarné, se le entregará en el festival de 2027, donde también será el pregonero. La novela es un thriller histórico ambientado en la Barcelona de los años veinte, protagonizado por el inspector Basilio Bosc.
+        </p>
+        <p class="texto texto-prensa">
+           <strong>Leer la noticia en:</strong> <a class="prensa-link" href="https://www.lacerca.com/noticias/cuenca/pere-cervantes-negro-masfarne-casas-ahorcadas-olvide-cielo-827541-1.html" target="_blank" rel="noopener">La Cerca</a> · <a class="prensa-link" href="https://www.liberaldecastilla.com/pere-cervantes-gana-el-premio-tormo-negro-masfarne-de-las-casas-ahorcadas-con-me-olvide-del-cielo/" target="_blank" rel="noopener">El Liberal de Castilla</a> · <a class="prensa-link" href="https://www.cuencanews.es/noticia/115148/cuenca/me-olvide-del-cielo-de-pere-cervantes-gana-el-tormo-negro-masfarne-2026.html" target="_blank" rel="noopener">Cuenca News</a> · <a class="prensa-link" href="https://ociocuenca.es/pere-cervantes-premio-tormo-negro-masfarne-2026/" target="_blank" rel="noopener">Ociocuenca</a> · <a class="prensa-link" href="https://eldeporteconquense.com/cuenca/cuenca-cultura/pere-cervantes-gana-el-premio-tormo-negro-masfarne-de-las-casas-ahorcadas-con-me-olvide-del-cielo/" target="_blank" rel="noopener">El Deporte Conquense</a> · <a class="prensa-link" href="https://tvguadalajaradigital.es/pere-cervantes-gana-premio-tormo-negro-masfarne-me-olvide-del-cielo-cuenca/" target="_blank" rel="noopener">TV Guadalajara</a> · <a class="prensa-link" href="https://soynegraymortal.com/pere-cervantes-tormo-negro-2026/" target="_blank" rel="noopener">Soy Negra y Mortal</a> · <a class="prensa-link" href="https://masfarne.info/actualidad/noticias-masfarne/pere-cervantes-premio-tormo-negro-masfarne-2026" target="_blank" rel="noopener">Masfarné</a>
+        </p>
+        </article>
+        <p class="texto hidden md:flex md:text-xl py-5">   
+           <strong>Colaboran:</strong>
+        </p>
+         <div class="hidden md:flex flex-wrap justify-center items-center gap-4 md:gap-6">
+        <img src="img/logos/1. UCLM.jpg" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/3. SERcuenca.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
+        <img src="img/logos/Logo_Toro.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
+        <img src="img/logos/Logo_Graficas.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
+       </div>
+      </div> <!-- Fin Noticias -->
+
+  <!-- Columna 3 (Patrocinadores) No visible en móvil-->
+    <div class="only-desktop sidebar-right columna flex-col items-center">
+      <p class="text-xl mb-4">
+           <strong>Patrocinan: <br></strong>
+      </p>
+      <img src="img/logos/1. Junta de Comunidades de Castilla-La Mancha.PNG" class="sidebar-right">
+      <img src="img/logos/Logo_Junta_Quijote.png" class="sidebar-right">
+      <img src="img/logos/Logo Diputacion PNG.png" class="sidebar-right">
+      <img src="img/logos/Consorcio_color.jpg" class="sidebar-right">
+      <img src="img/logos/2. Ayuntamiento.jpg" class="sidebar-right">
+      <img src="img/logos/LOGO_COLOR_VISIO╠üN_Y_AUDICION_pastilla_CMYK.png" class="sidebar-right">
+      <img src="img/logos/Logo masfarne 2023.JPG" class="sidebar-right">
+     <img src="img/logos/4. Patronato.jpg" class="sidebar-right">
+     </div>
+  </div> <!-- Cierra main content wrapper-->
+</div> <!-- Cierra container tres columnas layout-->
+</div> <!-- Cierra texto completo-->
+
+
+
+<footer class="md:hidden flex flex-col md:flex-row items-start justify-between px-10 py-6 mt-10 bg-white text-black">
+
+  <!-- Contenedor logos -->
+  <div class="md:hidden w-full flex flex-col gap-8">
+
+    <!-- Patrocinan -->
+     
+    <div class="w-full flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6">
+      <span class="colaboran font-bold text-lg md:text-xl whitespace-nowrap">
+        Patrocinan:
+      </span>
+
+      <div class="flex flex-wrap justify-center items-center gap-4 md:gap-6">
+        <img src="img/logos/1. Junta de Comunidades de Castilla-La Mancha.PNG" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/Logo_Junta_Quijote.png" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/Logo Diputacion PNG.png" class="h-14 md:h-18 object-contain" loading="lazy">
+        <img src="img/logos/Consorcio_color.jpg" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/2. Ayuntamiento.jpg" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/LOGO_COLOR_VISIO╠üN_Y_AUDICION_pastilla_CMYK.png" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/Logo masfarne 2023.JPG" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/4. Patronato.jpg" class="h-12 md:h-16 object-contain" loading="lazy">
+      </div>
+    </div>
+
+    <!-- Colaboran -->
+    <div class="w-full flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6">
+      <span class="colaboran font-bold text-lg md:text-xl whitespace-nowrap">
+        Colaboran:
+      </span>
+
+      <div class="flex flex-wrap justify-center items-center gap-4 md:gap-6">
+        <img src="img/logos/1. UCLM.jpg" class="h-12 md:h-16 object-contain" loading="lazy">
+        <img src="img/logos/3. SERcuenca.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
+        <img src="img/logos/Logo_Toro.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
+        <img src="img/logos/Logo_Graficas.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
+      </div>
+    </div>
+
+  </div>
+
+</footer>
+      <!-- Botón volver a inicio -->
+      <a
+       href="#"
+       onclick="history.back(); return false;"
+       class="
+        fixed
+        top-5 right-5
+        md:top-32 md:right-5
+        z-50
+        bg-red-600
+        p-4
+        rounded-full
+        shadow-lg
+        hover:bg-red-700
+        transition
+      "
+      title="Volver"
+      >
+      <svg
+        viewBox="0 0 24 24"
+        class="w-8 h-8 text-white"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+      </a>
+</body>
+</html>
