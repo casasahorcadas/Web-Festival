@@ -170,6 +170,11 @@
    
 
 
+/* Acto al que se llega desde un cartel del programa */
+.acto { scroll-margin-top: 1rem; }
+.acto:target { animation: resalte 3s ease; }
+@keyframes resalte { 0%,40% { background: #fde68a; } 100% { background: transparent; } }
+
 /* Autores enlazados con su ficha policial */
 .autor-link {
     color: inherit;
@@ -260,18 +265,22 @@
         <p class="texto md:text-xl text-justify py-2">
           <strong>Actividades para 5.º y 6.º de Educación Primaria.</strong>
         </p>
+        <div class="acto" id="h1000">
         <p class="texto md:text-xl text-justify py-2">
            <strong>10:00h: El cementerio de Everden: encuentro con Beatriz Osés.</strong>
         </p>
         <p class="texto md:text-xl text-justify py-2">
            Comentamos <em>El cementerio de Everden</em> con la reina del thriller infantil y juvenil, <a class="autor-link" href="autores.html#oses-garcia" title="Ver la ficha de Beatriz Osés"><strong>Beatriz Osés</strong></a>, finalista del Premio Nacional de Literatura Infantil y Juvenil y ganadora, entre otros, del Premio Edebé y dos Barco de Vapor. Sesión para el alumnado de 5.º de Primaria. Al terminar habrá un tiempo para la firma de ejemplares.
         </p>
+        </div>
+        <div class="acto" id="h1200">
         <p class="texto md:text-xl text-justify py-2">
            <strong>12:00h: El cementerio de Everden: encuentro con Beatriz Osés.</strong>
         </p>
         <p class="texto md:text-xl text-justify py-2">
            Segundo turno del encuentro con <a class="autor-link" href="autores.html#oses-garcia" title="Ver la ficha de Beatriz Osés"><strong>Beatriz Osés</strong></a>, para el alumnado de 6.º de Primaria. Al terminar habrá un tiempo para la firma de ejemplares.
         </p>
+        </div>
         <p class="texto hidden md:flex md:text-xl py-5">   
            <strong>Colaboran:</strong>
         </p>
@@ -280,7 +289,6 @@
         <img src="img/logos/3. SERcuenca.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
         <img src="img/logos/Logo_Toro.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
         <img src="img/logos/Logo_Graficas.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
-        <img src="img/logos/Logo_Unicaja.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
        </div>
       </div> <!-- Fin Mañana -->
 
@@ -289,30 +297,38 @@
         <h3 class="content_h3 text-xl">
            <strong>SALÓN DE ACTOS DE UNICAJA (JUNTO AL PARQUE DE SAN JULIÁN)</strong>
         </h3>
+        <div class="acto" id="h1800">
         <p class="texto md:text-xl text-justify py-2">
            <strong>18:00h: Barcelona negra: pasado, presente y futuro criminal de la Ciudad Condal.</strong>
         </p>
         <p class="texto md:text-xl text-justify py-2">
            ¿Crees que Barcelona es solo Gaudí, playa y Ramblas? Descubre su lado más oscuro de la mano de los capos del crimen literario barcelonés: <a class="autor-link" href="autores.html#zanon" title="Ver la ficha de Carlos Zanón"><strong>Carlos Zanón</strong></a>, Premio Dashiell Hammett, y <a class="autor-link" href="autores.html#cervantes" title="Ver la ficha de Pere Cervantes"><strong>Pere Cervantes</strong></a>, finalista y ganador del Premio Tormo Negro Masfarné.
         </p>
+        </div>
+        <div class="acto" id="h1845">
         <p class="texto md:text-xl text-justify py-2">
            <strong>18:45h: Los investigadores más privados de Netflix: las series más inclusivas de la novela negra española triunfan en las plataformas.</strong>
         </p>
         <p class="texto md:text-xl text-justify py-2">
            ¿Quién dijo que un detective tenía que llevar gabardina y llamarse Sam Spade? Hablamos con <a class="autor-link" href="autores.html#diaz-cortes" title="Ver la ficha de Santiago Díaz"><strong>Santiago Díaz</strong></a>, creador de la serie del policía gitano Jotadé, y <a class="autor-link" href="autores.html#arretxe" title="Ver la ficha de Jon Arretxe"><strong>Jon Arretxe</strong></a>, creador del investigador subsahariano Touré.
         </p>
+        </div>
+        <div class="acto" id="h1930">
         <p class="texto md:text-xl text-justify py-2">
            <strong>19:30h: Murderclass: el psicópata integrado en la realidad y el género negro.</strong>
         </p>
         <p class="texto md:text-xl text-justify py-2">
            ¿Estás seguro de que tu jefe, tu cuñado o tu vecino del quinto no es un psicópata? Quizá lo sea, pero integrado. Sal de dudas en la <em>masterclass</em> del criminólogo <a class="autor-link" href="autores.html#garrido-genoves" title="Ver la ficha de Vicente Garrido"><strong>Vicente Garrido</strong></a>, autor del ensayo sobre psicópatas integrados.
         </p>
+        </div>
+        <div class="acto" id="h2015">
         <p class="texto md:text-xl text-justify py-2">
            <strong>20:15h: Firma de ejemplares.</strong>
         </p>
         <p class="texto md:text-xl text-justify py-2">
            <a class="autor-link" href="autores.html#cervantes" title="Ver la ficha de Pere Cervantes"><strong>Pere Cervantes</strong></a>, <a class="autor-link" href="autores.html#zanon" title="Ver la ficha de Carlos Zanón"><strong>Carlos Zanón</strong></a>, <a class="autor-link" href="autores.html#diaz-cortes" title="Ver la ficha de Santiago Díaz"><strong>Santiago Díaz</strong></a>, <a class="autor-link" href="autores.html#arretxe" title="Ver la ficha de Jon Arretxe"><strong>Jon Arretxe</strong></a> y <a class="autor-link" href="autores.html#garrido-genoves" title="Ver la ficha de Vicente Garrido"><strong>Vicente Garrido</strong></a>.
         </p>
+        </div>
       </div> <!-- Fin Tarde -->
 
   <!-- Columna 3 (Patrocinadores) No visible en móvil-->
@@ -370,7 +386,6 @@
         <img src="img/logos/3. SERcuenca.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
         <img src="img/logos/Logo_Toro.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
         <img src="img/logos/Logo_Graficas.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
-        <img src="img/logos/Logo_Unicaja.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
       </div>
     </div>
 

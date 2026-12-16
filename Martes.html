@@ -170,6 +170,11 @@
    
 
 
+/* Acto al que se llega desde un cartel del programa */
+.acto { scroll-margin-top: 1rem; }
+.acto:target { animation: resalte 3s ease; }
+@keyframes resalte { 0%,40% { background: #fde68a; } 100% { background: transparent; } }
+
 /* Autores enlazados con su ficha policial */
 .autor-link {
     color: inherit;
@@ -256,24 +261,30 @@
         <h2 class="content_h2 py-3">
                DÍAS DE CINE... NEGRO: UN PRÓLOGO DE PELÍCULA
         </h2>
+        <div class="acto" id="h1800">
         <p class="texto md:text-xl text-justify py-2">
            <strong>18:00h: Proyección: <em>Palabras para un fin del mundo</em>.</strong>
         </p>
         <p class="texto md:text-xl text-justify py-2">
            ¿Murió Unamuno o lo murieron? Antes de que se apaguen las luces del festival, las apagamos nosotros para ver el documental de <a class="autor-link" href="autores.html#menchon" title="Ver la ficha de Manuel Menchón"><strong>Manuel Menchón</strong></a>.
         </p>
+        </div>
+        <div class="acto" id="h1930">
         <p class="texto md:text-xl text-justify py-2">
            <strong>19:30h: Cinefórum: Venceréis, pero no convenceréis: 90 años de la doble muerte de Unamuno.</strong>
         </p>
         <p class="texto md:text-xl text-justify py-2">
            ¿Fue el último día de 1936 también el último de don Miguel, o alguien le ayudó a despedirse? Lo debatimos con el director <a class="autor-link" href="autores.html#menchon" title="Ver la ficha de Manuel Menchón"><strong>Manuel Menchón</strong></a> y el escritor <a class="autor-link" href="autores.html#garcia-jambrina" title="Ver la ficha de Luis García Jambrina"><strong>Luis García Jambrina</strong></a>, autores de <em>La doble muerte de Unamuno</em>.
         </p>
+        </div>
+        <div class="acto" id="h2015">
         <p class="texto md:text-xl text-justify py-2">
            <strong>20:15h: Firma de ejemplares.</strong>
         </p>
         <p class="texto md:text-xl text-justify py-2">
            <a class="autor-link" href="autores.html#menchon" title="Ver la ficha de Manuel Menchón"><strong>Manuel Menchón</strong></a> y <a class="autor-link" href="autores.html#garcia-jambrina" title="Ver la ficha de Luis García Jambrina"><strong>Luis García Jambrina</strong></a>.
         </p>
+        </div>
         <p class="texto hidden md:flex md:text-xl py-5">   
            <strong>Colaboran:</strong>
         </p>
@@ -282,7 +293,6 @@
         <img src="img/logos/3. SERcuenca.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
         <img src="img/logos/Logo_Toro.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
         <img src="img/logos/Logo_Graficas.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
-        <img src="img/logos/Logo_Unicaja.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
        </div>
       </div> <!-- Fin Tarde -->
 
@@ -341,7 +351,6 @@
         <img src="img/logos/3. SERcuenca.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
         <img src="img/logos/Logo_Toro.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
         <img src="img/logos/Logo_Graficas.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
-        <img src="img/logos/Logo_Unicaja.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
       </div>
     </div>
 

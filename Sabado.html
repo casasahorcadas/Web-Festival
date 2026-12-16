@@ -170,6 +170,11 @@
    
 
 
+/* Acto al que se llega desde un cartel del programa */
+.acto { scroll-margin-top: 1rem; }
+.acto:target { animation: resalte 3s ease; }
+@keyframes resalte { 0%,40% { background: #fde68a; } 100% { background: transparent; } }
+
 /* Autores enlazados con su ficha policial */
 .autor-link {
     color: inherit;
@@ -253,27 +258,33 @@
         <h3 class="content_h3 text-xl">
            <strong>CASCO ANTIGUO DE CUENCA</strong>
         </h3>
+        <div class="acto" id="h1130">
         <p class="texto md:text-xl text-justify py-2">
            <strong>11:30h: Un paseíllo de muerte: tour criminal por el casco antiguo.</strong>
         </p>
         <p class="texto md:text-xl text-justify py-2">
            ¿Cuántos cadáveres guardan en el armario las Casas Colgadas? Descúbrelo de la mano de <a class="autor-link" href="autores.html#romero-saiz" title="Ver la ficha de Miguel Romero"><strong>Miguel Romero</strong></a> y <a class="autor-link" href="autores.html#sanz-argudo" title="Ver la ficha de Roberto Sanz"><strong>Roberto Sanz</strong></a>, autores de la guía ilustrada de Cuenca.
         </p>
+        </div>
         <h3 class="content_h3 text-xl">
            <strong>MUSEO DE CUENCA</strong>
         </h3>
+        <div class="acto" id="h1230">
         <p class="texto md:text-xl text-justify py-2">
            <strong>12:30h: Saber y matar: un concurso criminal para toda la familia.</strong>
         </p>
         <p class="texto md:text-xl text-justify py-2">
            Demuestra que eres mejor sabueso que el de los Baskerville resolviendo las pruebas de <a class="autor-link" href="autores.html#jimenez-garcia" title="Ver la ficha de Alberto Jiménez García"><strong>Alberto Jiménez García</strong></a>, autor de <em>La ciencia forense de Agatha Christie</em> y maestro español de los libros de «matatiempos».
         </p>
+        </div>
+        <div class="acto" id="h1300">
         <p class="texto md:text-xl text-justify py-2">
            <strong>13:00h: Una pregunta mortal: encuentro internacional con Janice Hallett.</strong>
         </p>
         <p class="texto md:text-xl text-justify py-2">
            ¿Tienes una pregunta para la Agatha Christie del siglo XXI? Piénsala bien, que podría ser la última. Encuentro con <a class="autor-link" href="autores.html#hallett" title="Ver la ficha de Janice Hallett"><strong>Janice Hallett</strong></a> en el Museo de Cuenca.
         </p>
+        </div>
         <p class="texto hidden md:flex md:text-xl py-5">   
            <strong>Colaboran:</strong>
         </p>
@@ -282,7 +293,6 @@
         <img src="img/logos/3. SERcuenca.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
         <img src="img/logos/Logo_Toro.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
         <img src="img/logos/Logo_Graficas.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
-        <img src="img/logos/Logo_Unicaja.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
        </div>
       </div> <!-- Fin Mañana -->
 
@@ -291,30 +301,38 @@
         <h3 class="content_h3 text-xl">
            <strong>SALÓN DE ACTOS DEL CENTRO CULTURAL AGUIRRE</strong>
         </h3>
+        <div class="acto" id="h1800">
         <p class="texto md:text-xl text-justify py-2">
            <strong>18:00h: Crímenes de andar por casa: no todas las muertes son un misterio de cuarto cerrado.</strong>
         </p>
         <p class="texto md:text-xl text-justify py-2">
            ¿Y si el asesino no entró por la ventana porque ya estaba dentro? Abrimos la puerta con <a class="autor-link" href="autores.html#ribas" title="Ver la ficha de Rosa Ribas"><strong>Rosa Ribas</strong></a>, autora de la serie de los Hernández, <a class="autor-link" href="autores.html#rodriguez-lezaun" title="Ver la ficha de Susana Rodríguez"><strong>Susana Rodríguez</strong></a> y la criminóloga <a class="autor-link" href="autores.html#velasco-de-la-fuente" title="Ver la ficha de Paz Velasco"><strong>Paz Velasco</strong></a>.
         </p>
+        </div>
+        <div class="acto" id="h1845">
         <p class="texto md:text-xl text-justify py-2">
            <strong>18:45h: A ver, documentación: realidad y ficción en el procedimental policial.</strong>
         </p>
         <p class="texto md:text-xl text-justify py-2">
            ¿Cuánto hay de verdad en las novelas policiales? Sometemos al tercer grado, y nunca mejor dicho, a los grandes exponentes del policial nacional: <a class="autor-link" href="autores.html#silva" title="Ver la ficha de Lorenzo Silva"><strong>Lorenzo Silva</strong></a> y <a class="autor-link" href="autores.html#trujillo-giacomelli" title="Ver la ficha de Noemí Trujillo"><strong>Noemí Trujillo</strong></a>, creadores de la serie Manuela, y el periodista y escritor <a class="autor-link" href="autores.html#marlasca" title="Ver la ficha de Manu Marlasca"><strong>Manu Marlasca</strong></a>.
         </p>
+        </div>
+        <div class="acto" id="h1930">
         <p class="texto md:text-xl text-justify py-2">
            <strong>19:30h: Entrega del III Premio Bevilacqua: Víctor del Árbol, por su benemérita carrera en el género negro.</strong>
         </p>
         <p class="texto md:text-xl text-justify py-2">
            Las Casas Ahorcadas hacen entrega del tercer premio para autores de reconocida trayectoria en el género negro a <a class="autor-link" href="autores.html#arbol-romero" title="Ver la ficha de Víctor del Árbol"><strong>Víctor del Árbol</strong></a>, Caballero de la Orden de las Artes y las Letras de Francia y ganador de premios como el Nadal o el Tormo Negro Masfarné.
         </p>
+        </div>
+        <div class="acto" id="h2015">
         <p class="texto md:text-xl text-justify py-2">
            <strong>20:15h: Firma de ejemplares.</strong>
         </p>
         <p class="texto md:text-xl text-justify py-2">
            <a class="autor-link" href="autores.html#ribas" title="Ver la ficha de Rosa Ribas"><strong>Rosa Ribas</strong></a>, <a class="autor-link" href="autores.html#rodriguez-lezaun" title="Ver la ficha de Susana Rodríguez"><strong>Susana Rodríguez</strong></a>, <a class="autor-link" href="autores.html#velasco-de-la-fuente" title="Ver la ficha de Paz Velasco"><strong>Paz Velasco</strong></a>, <a class="autor-link" href="autores.html#silva" title="Ver la ficha de Lorenzo Silva"><strong>Lorenzo Silva</strong></a>, <a class="autor-link" href="autores.html#trujillo-giacomelli" title="Ver la ficha de Noemí Trujillo"><strong>Noemí Trujillo</strong></a>, <a class="autor-link" href="autores.html#marlasca" title="Ver la ficha de Manu Marlasca"><strong>Manu Marlasca</strong></a> y <a class="autor-link" href="autores.html#arbol-romero" title="Ver la ficha de Víctor del Árbol"><strong>Víctor del Árbol</strong></a>.
         </p>
+        </div>
       </div> <!-- Fin Tarde -->
 
   <!-- Columna 3 (Patrocinadores) No visible en móvil-->
@@ -372,7 +390,6 @@
         <img src="img/logos/3. SERcuenca.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
         <img src="img/logos/Logo_Toro.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
         <img src="img/logos/Logo_Graficas.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
-        <img src="img/logos/Logo_Unicaja.jpg" class="h-10 md:h-14 object-contain" loading="lazy">
       </div>
     </div>
 
